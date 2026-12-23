@@ -485,7 +485,7 @@ die lokale Erkennung UDP 21027.
 Installiere **filex** aus den Modulen, um Dateien vom Handy mit anderen Menschen zu teilen: Links mit
 PIN, Ablaufdatum und Download-Limit, Dateianfragen für Personen ohne Konto und eigene Konten
 mit Zugriff pro Ordner. Öffne die Weboberfläche auf Port 5212 mit dem Erst-Login unter
-**Connection details** auf der filex-Karte des Dashboards und ändere dieses Passwort nach der ersten Anmeldung. Freigabelinks werden aus der
+**Verbindungsdetails** auf der filex-Karte des Dashboards und ändere dieses Passwort nach der ersten Anmeldung. Freigabelinks werden aus der
 öffentlichen Adresse von filex gebaut: Trage die WLAN-Adresse des Handys oder die deines Tunnels in filex unter **Admin →
 Settings → General → Public address** ein. Solange sie nicht gesetzt ist, nutzt ein kopierter Link die Adresse, unter der du
 filex geöffnet hast, und Links, die filex per E-Mail verschickt, zeigen auf `localhost`. Dieselben Dateien werden
@@ -512,7 +512,7 @@ Forge- und Fabric-Mods brauchen einen modifizierten Client und werden nicht unte
 
 Installiere **n8n** auf einem 64-Bit-Handy, um visuelle Workflows zu bauen, die Webhooks, APIs und Zeitpläne verbinden.
 Homedroid legt das Besitzerkonto an, bevor Port 5678 geöffnet wird: Den Erst-Login (`admin@homedroid.local`
-und das generierte Passwort) findest du unter **Connection details** auf der n8n-Karte (oder **Manage** in der Handy-App),
+und das generierte Passwort) findest du unter **Verbindungsdetails** auf der n8n-Karte (oder **Manage** in der Handy-App),
 und du änderst ihn nach der Anmeldung unter **Settings → Personal**. Nutze n8n in einem vertrauenswürdigen Netzwerk
 oder mache es über **Domains** oder einen Tunnel per HTTPS erreichbar, für öffentliche Webhooks und OAuth-Callbacks.
 
@@ -520,7 +520,7 @@ oder mache es über **Domains** oder einen Tunnel per HTTPS erreichbar, für öf
 
 Installiere **Node-RED** auf einem 64-Bit-Handy, um MQTT, HTTP, Webhooks, Zeitpläne und Geräte
 in einem Flow-Editor im Browser auf Port 1880 zu verbinden. Der Editor kann Code auf dem Handy ausführen, deshalb richtet Homedroid vor dem Öffnen des Ports einen
-`admin`-Login ein: Das generierte Passwort steht unter **Connection details** auf der
+`admin`-Login ein: Das generierte Passwort steht unter **Verbindungsdetails** auf der
 Node-RED-Karte (oder **Manage** in der Handy-App). Flows, Zugangsdaten und Palette-Knoten liegen in den
 Daten des Moduls und überstehen Neustarts und Updates; `settings.js` wird einmal geschrieben und nie überschrieben,
 bearbeite sie also, um den Login zu ändern (`node-red admin hash-pw`). Um **Eclipse Mosquitto** zu nutzen, füge einen MQTT-Broker
@@ -540,7 +540,7 @@ in Romm konfiguriert.
 Installiere **Fireshare** auf einem 64-Bit-Handy, um Spielclips und Videos als Galerie mit öffentlichen
 Links zu teilen. Lege die Dateien im Ordner **Video library** der Karte ab (im Modul `/videos`); Homedroid
 durchsucht ihn alle 15 Minuten neu und erstellt Vorschaubilder, eine lange Bibliothek hält das Handy also eine
-Weile beschäftigt. Melde dich als `admin` mit dem generierten Passwort von **Connection details** auf der
+Weile beschäftigt. Melde dich als `admin` mit dem generierten Passwort von **Verbindungsdetails** auf der
 Fireshare-Karte (oder **Manage** in der Handy-App) an und ändere es nach der ersten Anmeldung. Freigegebene
 Links nutzen die Adresse, unter der du Fireshare öffnest. Erreiche es also über **Domains** oder einen Tunnel, wenn
 Personen außerhalb deines Netzwerks die Links brauchen. Transkodierung bleibt aus: Dateien werden unverändert ausgeliefert.
@@ -587,7 +587,7 @@ an den von dir konfigurierten KI-Anbieter**, behandle den Zugriff darauf also wi
 
 Homedroid hat keinen Login-Proxy vor den Modulseiten, daher ist das eigene Passwort von opencode die Sperre:
 Sein Server lehnt jede Anfrage ohne es ab. Homedroid erzeugt bei der Installation ein langes zufälliges Passwort
-(melde dich als `opencode` an; es steht unter Connection details, wofür du dein Dashboard-Login brauchst) und hält
+(melde dich als `opencode` an; es steht unter Verbindungsdetails, wofür du dein Dashboard-Login brauchst) und hält
 es aus den Moduleinstellungen und Logs heraus. Der Server lauscht außerdem nur auf `127.0.0.1`, und die Karte
 hat keinen Open-Button, sodass nichts in deinem LAN ihn direkt erreichen kann. Loopback allein ist keine Grenze:
 Tailscale, Tunnel und andere Apps auf dem Handy erreichen `127.0.0.1` ebenfalls, deshalb ist das Passwort
@@ -611,7 +611,7 @@ des Erstellens der Web-Assets). Es startet PostgreSQL, Gunicorn und einen Hinter
 im Modul (PostgreSQL lauscht nur auf 127.0.0.1 und jede Verbindung braucht ein Passwort;
 sein Unix-Socket liegt in einem privaten Verzeichnis) und legt hochgeladene Assets im Ordner **Media library** der Karte ab (im Modul
 `/var/lib/brightbean-studio/media`). Melde dich als `admin@homedroid.local` mit dem generierten
-Passwort unter **Connection details** (oder **Manage** in der Handy-App) an und ändere es nach der ersten
+Passwort unter **Verbindungsdetails** (oder **Manage** in der Handy-App) an und ändere es nach der ersten
 Anmeldung. Die offene Registrierung ist zunächst aus (`SIGNUP_MODE=invite`); bearbeite `/var/lib/brightbean-studio/config/env`,
 um deine öffentliche `APP_URL`, SMTP oder OAuth-Zugangsdaten der Plattformen einzutragen, wenn du es hinter
 **Domains** oder einem Tunnel für OAuth-Callbacks und Webhooks erreichbar machst.
@@ -660,7 +660,7 @@ Traffic `127.0.0.1` erreichen. **Vaultwarden** startet mit ausgeschalteter offen
 Konto, indem du deine eigene E-Mail unter `/admin` einlädst (siehe die [Anleitung](docs/guides/vaultwarden.md)).
 Neue AdGuard-Home-Konfigurationen begrenzen jede Client-Adresse auf 100 Abfragen pro Sekunde.
 
-Installiere **Eclipse Mosquitto** aus den Modulen für Smart-Home-Nachrichten. Öffne **Connection details**
+Installiere **Eclipse Mosquitto** aus den Modulen für Smart-Home-Nachrichten. Öffne **Verbindungsdetails**
 auf seiner Karte oder **Manage** in der Handy-App, um Benutzername und generiertes Passwort zu bekommen. Nutze in der MQTT-Integration von Home
 Assistant oder einem anderen MQTT-Client die LAN- oder Tailscale-Adresse des Handys und
 Port `18830`. Der Broker verlangt Authentifizierung und behält gespeicherte Nachrichten über Neustarts hinweg.
@@ -978,7 +978,7 @@ jeder Verbindung ein Login, dieses Handy eingeschlossen. Sein zufälliges Passwo
 `/var/lib/qbittorrent/.homedroid-webui`); der `torrent`-Helfer, Radarr, Sonarr und Prowlarr nutzen
 es. Ältere Installationen erhalten ein Login, wenn qBittorrent das nächste Mal aktualisiert wird. Radarr, Sonarr und Prowlarr legen
 einen Erst-Login nur an, wenn die Formular-Authentifizierung
-aktiviert ist und die App kein Konto hat. Öffne **Connection details** auf der Modulkarte im Dashboard
+aktiviert ist und die App kein Konto hat. Öffne **Verbindungsdetails** auf der Modulkarte im Dashboard
 und ändere nach der Anmeldung das Erstpasswort in den Einstellungen der App. Bestehende Logins bleiben
 erhalten.
 
