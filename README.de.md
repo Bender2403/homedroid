@@ -15,7 +15,7 @@
 
 **[English](README.md) | [Deutsch](README.de.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[Website](https://homedroid.seltiv.com/) · [Videoanleitungen](https://homedroid.seltiv.com/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop-Begleiter](#homedroid-desktop) · [Feedback senden](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
+**[Website](https://homedroid.seltiv.com/) · [Videoanleitungen](https://homedroid.seltiv.com/de/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop-Begleiter](#homedroid-desktop) · [Feedback senden](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
 Das Handy in deiner Schublade hat immer noch eine CPU, eine Kamera, WLAN und Speicher. Es kann mehr,
 als nur schlecht den Akku zu halten. **Homedroid verwandelt ein altes Android-Handy in einen selbst gehosteten Home-Server**:
@@ -62,7 +62,7 @@ braucht weiterhin keinen Root und rootet ein Handy nie.
   Headscale in den Tailscale-Einstellungen, YTPTube-Dateiaktionen, die du über die `.env` aktivieren kannst, und eine Korrektur am WLAN-Repeater: Die
   Wi-Fi-Direct-Gruppe von Homedroid wird jetzt immer entfernt, wenn der Repeater stoppt oder nicht startet.
 - **Play Protect und Berechtigungen.** Homedroid erklärt jede sensible Berechtigung, bevor Android danach fragt, und
-  [docs/permissions.md](docs/permissions.md) sowie [die Play-Protect-Anleitung](docs/guides/play-protect.md) beschreiben, wofür jede gedacht ist.
+  [docs/permissions.de.md](docs/permissions.de.md) sowie [die Play-Protect-Anleitung](docs/guides/play-protect.de.md) beschreiben, wofür jede gedacht ist.
 - **32-Bit-Handys.** Eine Korrektur für die Uhr-Systemaufrufe, durch die manche armeabi-v7a-Handys in Alpine scheiterten
   ([#258](https://github.com/sudiptacmd/homedroid/issues/258)). Sie ist geschrieben und per Unit-Test geprüft, aber noch nicht auf einem
   32-Bit-Gerät bestätigt. Bitte melde, ob sie geholfen hat.
@@ -176,7 +176,7 @@ Entpacke sie und starte `homedroid-desktop` (unter Windows `homedroid-desktop.ex
 | macOS Intel + Apple Silicon | [homedroid-desktop-v1.3.0-macos-universal.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-desktop-v1.3.0-macos-universal.tar.gz) |
 
 [Alle Releases](https://github.com/sudiptacmd/homedroid/releases) ·
-[Desktop-Einrichtung und Berechtigungen](desktop/README.md) ·
+[Desktop-Einrichtung und Berechtigungen](desktop/README.de.md) ·
 [Desktop-Protokoll](docs/desktop-protocol.md)
 
 ## Erste Schritte
@@ -199,7 +199,7 @@ ssh -p 8022 <phone-ip> torrent 'magnet:?…' # Download nach Media/Downloads
 ssh -p 8022 <phone-ip> torrent list        # Fortschritt
 ```
 
-Wie du Linux-Tools jenseits der eingebauten Module ausführst, steht in der [Alpine-Paketanleitung](https://homedroid.seltiv.com/guides/alpine-packages/).
+Wie du Linux-Tools jenseits der eingebauten Module ausführst, steht in der [Alpine-Paketanleitung](https://homedroid.seltiv.com/de/guides/alpine-packages/).
 
 Schlägt eine Modulinstallation fehl, nachdem Alpine entpackt wurde, öffne ein neues Terminal oder eine neue SSH-Sitzung und
 führe `PROOT_VERBOSE=2 alpine` aus, um zu sehen, wo PRoot beim Start der Alpine-Shell scheitert.
@@ -236,12 +236,12 @@ Um einen selbst gehosteten Headscale-Server statt Tailscales eigenem zu nutzen, 
 | Network tools | Erkennung, Ping, Traceroute, DNS, nmap, HTTP-Checks, whois, Speedtests | 8800 |
 | Wake on LAN | Magic Packets für gespeicherte Computer | 8800 |
 | Battery guard | Schaltet einen Smart-Plug, sodass der Akku eines angesteckten Handys zwischen zwei Ladeständen bleibt | 8800 |
-| IR blaster | Sendet Infrarotcodes vom eigenen Sender des Handys (nur Handys mit Sender; standardmäßig aus; [Anleitung](docs/guides/ir-blaster.md)) | 8800 |
+| IR blaster | Sendet Infrarotcodes vom eigenen Sender des Handys (nur Handys mit Sender; standardmäßig aus; [Anleitung](docs/guides/ir-blaster.de.md)) | 8800 |
 | Cluster | Gekoppelte Handys, Dienstverwaltung und Datei-/App-Verschiebungen über gegenseitiges TLS | 8801 |
 | MCP server | Assistenten-Werkzeuge, eigenes Token, standardmäßig aus | 8800, `/mcp` |
 | Mail (Stalwart) | SMTP, IMAP und JMAP für deine eigene Domain; Web-Administration | 2525, 2587, 4650, 9930, 8825 |
 | Syncthing | Peer-to-Peer-Ordnersynchronisierung mit deinen Computern und Handys, ohne Cloud-Konto | UI 8384, Sync 22000, Erkennung 21027 |
-| Vaultwarden | Selbst gehosteter Bitwarden-Passwortmanager ([Anleitung](docs/guides/vaultwarden.md)) | 8000 |
+| Vaultwarden | Selbst gehosteter Bitwarden-Passwortmanager ([Anleitung](docs/guides/vaultwarden.de.md)) | 8000 |
 | filex | Dateifreigabe mit Links, Dateianfragen und Konten; WebDAV unter `/dav/Files/` | 5212 |
 | Minecraft (Paper) | Minecraft-Java-Edition-Server auf 64-Bit-Handys | TCP 25565 |
 | n8n | Visuelle Workflow-Automatisierung mit Webhooks, Zeitplänen und API-Integrationen | 5678 |
@@ -411,7 +411,7 @@ Größen, und ein separates Uhr-Widget öffnet den Dock-Modus.
 **Speicher-Kacheln.** Füge in den Dock-Einstellungen beliebig viele Speicher-Kacheln hinzu. Jede zeigt den freien Platz eines erkannten Laufwerks
 (interner Speicher, SD-Karte, USB-Laufwerk oder ein per Root eingehängter Datenträger) oder eines Ordners, dessen Pfad du eintippst. Sie zählen zum
 selben Kachellimit wie die anderen Kacheln.
-[Dock-Modus und Akkupflege](https://homedroid.seltiv.com/dock/).
+[Dock-Modus und Akkupflege](https://homedroid.seltiv.com/de/dock/).
 
 ## MacroPads: eigene Tasten für deinen Computer
 
@@ -429,7 +429,7 @@ können Home-Assistant-Webhooks aufrufen; das Beispiel ist deaktiviert, bis es k
 
 Die Farbe einer Umschalttaste ist lokales Feedback, nicht der gemessene Stumm-/Wiedergabestatus des Computers.
 Die Starter-Kürzel müssen je nach Betriebssystem und Apps eventuell angepasst werden.
-[MacroPads-Anleitung zu Bearbeitung, Kopplung und Aktionen](docs/guides/macropads.md).
+[MacroPads-Anleitung zu Bearbeitung, Kopplung und Aktionen](docs/guides/macropads.de.md).
 
 ## Homedroid Desktop
 
@@ -460,7 +460,7 @@ bevor du die Webcam startest, weil beide die Kamera exklusiv belegen. Die Kamera
 nahe unterstützte Auflösung und Bildrate.
 Das Kamera-Panel stellt Zoom, Taschenlampe, Fokus (zum Fokussieren die Vorschau antippen), Belichtung, Weißabgleich, Drehung
 und Spiegelung ein, zeigt nur, was dein Handy unterstützt, und speichert Voreinstellungen.
-[Download-Tabelle](#homedroid-desktop-downloads) · [Vollständige Desktop-Anleitung](desktop/README.md).
+[Download-Tabelle](#homedroid-desktop-downloads) · [Vollständige Desktop-Anleitung](desktop/README.de.md).
 
 ## USB-Laufwerke und SD-Karten als NAS
 
@@ -623,7 +623,7 @@ Downloads-Bibliothek. Füge **Prowlarr, Radarr, Sonarr und Jellyseerr** hinzu, u
 *arr-Stack: Du fragst einen Film oder eine Serie an, und sie wird gefunden, heruntergeladen, umbenannt und in einer Filme-
 oder Serien-Bibliothek in Jellyfin abgelegt. Homedroid verbindet die Apps untereinander sowie mit qBittorrent und
 Jellyfin für dich. Das Web-UI-Login von qBittorrent (Benutzer `admin`) steht auf seiner Modulkarte; die Apps nutzen es
-für dich. Siehe die [Anleitung zur Medienautomatisierung](docs/guides/media-automation.md). Indexer,
+für dich. Siehe die [Anleitung zur Medienautomatisierung](docs/guides/media-automation.de.md). Indexer,
 die hinter einer Cloudflare-Prüfung liegen, werden [unten](#indexer-hinter-einer-cloudflare-prüfung) behandelt.
 
 Für Hörbücher und Podcasts installiere **Audiobookshelf** aus den Modulen auf einem 64-Bit-Gerät. Port
@@ -657,7 +657,7 @@ du ihn schließt: Installiere, öffne die App und erstelle dein Konto, bevor es 
 tun kann. Immich und Romm halten ihre Job-Warteschlangen (Valkey) hinter einem generierten Passwort, und Immichs
 Datenbank verlangt dieses Passwort auch auf Loopback, weil andere Apps auf dem Handy und Tailnet-
 Traffic `127.0.0.1` erreichen. **Vaultwarden** startet mit ausgeschalteter offener Registrierung: Erstelle dein erstes
-Konto, indem du deine eigene E-Mail unter `/admin` einlädst (siehe die [Anleitung](docs/guides/vaultwarden.md)).
+Konto, indem du deine eigene E-Mail unter `/admin` einlädst (siehe die [Anleitung](docs/guides/vaultwarden.de.md)).
 Neue AdGuard-Home-Konfigurationen begrenzen jede Client-Adresse auf 100 Abfragen pro Sekunde.
 
 Installiere **Eclipse Mosquitto** aus den Modulen für Smart-Home-Nachrichten. Öffne **Verbindungsdetails**
@@ -684,7 +684,7 @@ Proxy mit Prowlarr verbunden.
 > 2. tippe `flaresolverr` vor dem ersten Speichern in das Feld **Tags** des Formulars, dann besteht der erste Test.
 
 Prüfungen, die einen Klick brauchen, und Seiten, die komplett blockieren, schlagen weiterhin fehl. Mehr in der
-[Anleitung zur Medienautomatisierung](docs/guides/media-automation.md#cloudflare-solver-indexers-behind-a-cloudflare-check).
+[Anleitung zur Medienautomatisierung](docs/guides/media-automation.de.md#cloudflare-solver-indexer-hinter-einer-cloudflare-prüfung).
 
 ## Hosting und Deployment von GitHub
 
@@ -702,7 +702,7 @@ Eine `.homedroid/pipeline.json` listet Schritte nach dem Build und vor dem Start
 bricht das Deployment ab. Rolling Deployment und Lastverteilung richten sich an gekoppelte Cluster-Handys. Jedes
 Deployment hat einen Pipelines-Tab mit Laufverlauf und Zeiten pro Schritt.
 
-[Deploy-Hooks, Archiv-Uploads und Pipeline-Beispiele](docs/guides/deploy-hooks.md).
+[Deploy-Hooks, Archiv-Uploads und Pipeline-Beispiele](docs/guides/deploy-hooks.de.md).
 Die Lastverteilung wurde im Emulator verifiziert, nicht über zwei physische Handys hinweg.
 
 ## Lokale KI, MCP und Datenbanken
@@ -717,7 +717,7 @@ Cloud-Anfragen gehen an den Anbieter, den du wählst.
 Dateien lesen. Ein separates Token schützt `/mcp`; es ist standardmäßig aus. Schreibwerkzeuge erfordern „Allow write“.
 Das Dashboard-Agent-Backend nutzt dieselben Werkzeuge und hält Änderungen zur Freigabe zurück.
 Die **MCP**-Seite des Dashboards hat die Schalter, Serveradressen, das Token und ein Audit-Log. Die
-[MCP-Anleitung](docs/guides/mcp.md) enthält Client-Konfigurationen.
+[MCP-Anleitung](docs/guides/mcp.de.md) enthält Client-Konfigurationen.
 
 **Morning-Briefing-Optionen:** Das Formular einer Routine hat einen Abschnitt **Briefing options**: Artikel pro Feed (1 bis 50), Zeichen pro
 Artikel (200 bis 20000), ein optionales Verarbeitungs-Timeout (30 bis 1800 Sekunden), ein Schalter zum Überspringen der Zwischenzusammenfassungen (schneller, aber ein
@@ -750,7 +750,7 @@ wollen Reverse-DNS, das nur dein Anbieter setzen kann. Der Assistent bietet drei
 Versand über ein Relay wie Mailgun oder Amazon SES oder Empfang über einen kleinen VPS. Ein Relay ist
 die verlässliche Wahl für den Versand. Die Prüfungen laufen vom Handy aus, sende also zur Bestätigung eine echte Nachricht von
 einem anderen Anbieter.
-[Mailserver-Anleitung](docs/guides/mail.md).
+[Mailserver-Anleitung](docs/guides/mail.de.md).
 
 ## WLAN-Repeater
 
@@ -763,7 +763,7 @@ Das ist ein Proxy, kein Hotspot. Browser und die meisten Apps, die auf dem Syste
 Spiele, Anrufe, VPN-Clients und alles, was die Proxy-Einstellung ignoriert, funktionieren nicht. Die Geschwindigkeit ist ein
 Bruchteil deiner Leitungsgeschwindigkeit, weil ein Funkmodul beide Verbindungen bedient. Schalte ihn ein unter
 **Einstellungen → Services & connections → Wi-Fi repeater** oder über **Modules** im Dashboard.
-[WLAN-Repeater-Anleitung](docs/guides/wifi-repeater.md).
+[WLAN-Repeater-Anleitung](docs/guides/wifi-repeater.de.md).
 
 ## Modul-Backups und Wiederherstellung
 
@@ -844,7 +844,7 @@ Dashboard zeigt nur den Host, und um eine zu ändern, tippst du sie erneut ein. 
 beantwortet, wird alle zwei Minuten wiederholt, so lange es dauert. Ein Plug, der im ausgeschalteten Zustand nicht erreichbar ist,
 lässt den Akku trotzdem leerlaufen, nimm also bevorzugt einen in deinem eigenen Netzwerk. Kein Smart-Plug?
 Auf einem gerooteten Handy stoppt und setzt die **Root**-Steuerung des Battery guard das Laden direkt fort (siehe die
-[Root-Anleitung](docs/guides/root.md)). Ohne Root hält die Community-App
+[Root-Anleitung](docs/guides/root.de.md)). Ohne Root hält die Community-App
 [SmartPlug](https://github.com/fattymango/smartplug) (MIT, nicht Teil von Homedroid) den Akku zwischen zwei
 Ladeständen, indem sie die Strom-Rolle des USB-C-Anschlusses umschaltet, und sie kann als Plug für den Battery guard dienen. Die Seite
 folgt der Browsersprache (Englisch, Brasilianisch-Portugiesisch, Arabisch, Russisch).
@@ -878,7 +878,7 @@ Auf einem Handy mit Root über Magisk, KernelSU oder APatch kann Homedroid mehr:
 Datenträger mit ext4, f2fs, exFAT oder NTFS einhängen, das Laden für den Battery guard direkt stoppen, den CPU-
 Governor setzen, nach Zeitplan neu starten und (experimentell) Module in einer Chroot statt in proot ausführen. Alles
 bleibt aus, bis du **Root features** in den Einstellungen einschaltest; Homedroid rootet nie ein Handy und liefert kein `su` mit.
-Siehe [docs/guides/root.md](docs/guides/root.md).
+Siehe [docs/guides/root.de.md](docs/guides/root.de.md).
 
 Zum Einschalten öffne **Einstellungen → Root** am Handy (es öffnet die Root-Seite des Dashboards) oder **System → Root** im Dashboard,
 lies die Erklärung und schalte **Root features** ein; dein Root-Manager fragt dann, ob Homedroid Root nutzen darf. Jede Funktion hat
@@ -894,9 +894,9 @@ kann sie ändern; andere Handys in einem Cluster und der schreibgeschützte Betr
 
 Homedroid fragt nur nach den Berechtigungen, die seine Funktionen brauchen, und erklärt jede sensible in der App
 (Kamera, Mikrofon, Speicher, Akku, Vollbild, WLAN-Geräte in der Nähe und Installieren von Updates), bevor die eigene Abfrage von Android erscheint.
-Du kannst **Nicht jetzt** sagen und alles andere weiter nutzen. Siehe [docs/permissions.md](docs/permissions.md)
+Du kannst **Nicht jetzt** sagen und alles andere weiter nutzen. Siehe [docs/permissions.de.md](docs/permissions.de.md)
 für jede Berechtigung, was sie nutzt und wie du vermeidest, sie zu erteilen. Wenn Google Play Protect vor einem
-per Sideload installierten Build warnt, siehe [docs/guides/play-protect.md](docs/guides/play-protect.md): Tippe auf **Weitere Details** und dann auf **Trotzdem installieren**,
+per Sideload installierten Build warnt, siehe [docs/guides/play-protect.de.md](docs/guides/play-protect.md): Tippe auf **Weitere Details** und dann auf **Trotzdem installieren**,
 nachdem du die `sha256sum` der APK gegen die `SHA256SUMS` des Releases geprüft hast. `UPDATE_PACKAGES_WITHOUT_USER_ACTION` ist für das
 oben beschriebene optionale stille Update deklariert und bewirkt nichts, solange du diese Einstellung nicht einschaltest.
 
@@ -929,7 +929,7 @@ oben beschriebene optionale stille Update deklariert und bewirkt nichts, solange
 
 Ein Handy eignet sich für Dateien, Medien und kleine Dienste. Ein Raspberry Pi passt besser für
 GPIO, USB-Funkmodule und ein uneingeschränktes Linux-System.
-[Altes Handy oder Raspberry Pi](https://homedroid.seltiv.com/compare/).
+[Altes Handy oder Raspberry Pi](https://homedroid.seltiv.com/de/compare/).
 
 ### Dashboard-HTTPS
 
