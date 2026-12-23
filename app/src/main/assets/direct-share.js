@@ -145,6 +145,42 @@ const shareCopy = {
     saveError: 'Не удалось открыть файл назначения. Выберите другое место и попробуйте снова.',
     progress: '{bytes} из {total} · {rate}/с',
   },
+  de: {
+    title: 'Direct Share',
+    lead: 'Öffne diese Seite auf beiden Geräten und wähle dann, an wen du senden willst.',
+    devices: 'Verfügbare Geräte', thisDevice: 'Dieses Gerät: {name}',
+    looking: 'Suche nach Geräten…', none: 'Öffne Direct Share auf einem anderen Gerät in diesem Netzwerk.',
+    busyPeer: '{name} ist beschäftigt', choosePeer: 'Mit {name} verbinden', peerLeft: 'Dieses Gerät ist beschäftigt oder hat die Verbindung verlassen. Versuche es erneut.',
+    computer: 'Computer {code}', phone: 'Handy {code}', tablet: 'Tablet {code}', browser: 'Browser {code}',
+    lanHttp: 'Dateien werden bei der Übertragung verschlüsselt. Auf dieser HTTP-Seite lässt sich die Identität des Geräts nicht prüfen. Nutze sie in einem Netzwerk, dem du vertraust.',
+    lanOnly: 'Öffne dieselbe Direct-Share-Adresse auf beiden Geräten aus dem lokalen Netzwerk.',
+    create: 'Einladung erstellen', join: 'Übertragung beitreten', disconnect: 'Trennen', dashboard: 'Dashboard öffnen',
+    inviteLabel: 'Einmaliger Einladungslink', copy: 'Link kopieren', copied: 'Einladung kopiert.',
+    copyManually: 'Markiere den Einladungslink und kopiere ihn.',
+    https: 'Öffne diese Seite unter einer vertrauenswürdigen HTTPS-Adresse. Nutze deinen vorhandenen HTTPS-Reverse-Proxy oder aktiviere die private HTTPS-Adresse des Dashboards mit Tailscale.',
+    unsupported: 'Dieser Browser unterstützt keine direkten Dateiübertragungen. Probiere einen aktuellen Browser.',
+    signIn: 'Melde dich unter dieser Adresse am Dashboard an und kehre dann zurück, um eine Einladung zu erstellen.',
+    inviteReady: 'Sende diesen Link privat an das andere Gerät. Er läuft in fünf Minuten ab.',
+    inviteReceived: 'Tritt dieser Einladung bei, um dich mit dem anderen Browser zu verbinden.',
+    expired: 'Diese Einladung ist abgelaufen oder wurde bereits verwendet. Bitte um einen neuen Link.',
+    busy: 'Zu viele Einladungen sind offen. Warte, bis eine Einladung abläuft, und versuche es erneut.',
+    connecting: 'Suche nach einem direkten Weg zwischen den Geräten…',
+    connected: 'Direkte verschlüsselte Verbindung aktiv.', connectedTo: 'Verbunden mit {name}.',
+    noPath: 'Eine direkte Verbindung konnte nicht hergestellt werden. Prüfe, ob beide Geräte im selben Netzwerk sind und sich erreichen können.',
+    closed: 'Verbindung geschlossen.',
+    offline: 'Homedroid konnte nicht erreicht werden, um die Kopplung abzuschließen. Versuche eine neue Einladung.',
+    protocol: 'Die Übertragung wurde unterbrochen. Verbinde dich erneut, um es noch einmal zu versuchen.',
+    sendTitle: 'Dateien senden', receiveTitle: 'Eingehende Übertragung', choose: 'Dateien auswählen', send: 'Senden',
+    batchName: '{count} Dateien', selectionLimit: 'Wähle bis zu {limit} Dateien pro Übertragung.',
+    accept: 'Annehmen', decline: 'Ablehnen', download: '{name} herunterladen',
+    awaiting: 'Warte darauf, dass das andere Gerät annimmt…', finishing: 'Warte darauf, dass das andere Gerät das Speichern beendet…',
+    sent: 'Vom anderen Gerät empfangen.', declined: 'Das andere Gerät hat die Übertragung abgelehnt.',
+    saved: 'Übertragung gespeichert.', ready: 'Übertragung empfangen und bereit zum Herunterladen.', clearDownloads: 'Downloads leeren',
+    downloadFirst: 'Leere die vorherigen Downloads, wenn du sie gespeichert hast.',
+    tooLarge: 'Um mehr als {limit} zu empfangen, öffne Direct Share unter einer vertrauenswürdigen HTTPS-Adresse in einem Browser mit Datenträgerspeicher.',
+    saveError: 'Die Zieldatei konnte nicht geöffnet werden. Wähle einen anderen Ort und versuche es erneut.',
+    progress: '{bytes} von {total} · {rate}/s',
+  },
 };
 
 const channelName = 'homedroid-direct-share-v1';
@@ -504,7 +540,7 @@ async function signalRequest(action, body = {}, {keepalive = false, signal} = {}
 }
 
 function directShare() {
-  const locale = /^pt(?:-|$)/i.test(navigator.language) ? 'pt-BR' : /^ar(?:-|$)/i.test(navigator.language) ? 'ar' : /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
+  const locale = /^pt(?:-|$)/i.test(navigator.language) ? 'pt-BR' : /^ar(?:-|$)/i.test(navigator.language) ? 'ar' : /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : /^de(?:-|$)/i.test(navigator.language) ? 'de' : 'en';
   const copy = (key, values = {}) => shareCopy[locale][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
   const number = new Intl.NumberFormat(locale, {maximumFractionDigits: 1, numberingSystem: 'latn'});
   const byId = id => document.getElementById(id);

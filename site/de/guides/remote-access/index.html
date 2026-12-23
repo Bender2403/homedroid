@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So greifst du aus der Ferne auf deinen Android-Heimserver zu | Homedroid</title>
+<meta name="description" content="Greife aus der Ferne mit Tailscale oder Cloudflare Tunnel auf deinen Android-Heimserver zu. Folge dem Einrichtungsvideo und den Schritten für privaten Zugriff oder einen öffentlichen HTTPS-Hostnamen.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/remote-access/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/remote-access/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/remote-access/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/remote-access/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="So greifst du aus der Ferne auf deinen Android-Heimserver zu | Homedroid">
+<meta property="og:description" content="Greife aus der Ferne mit Tailscale oder Cloudflare Tunnel auf deinen Android-Heimserver zu. Folge dem Einrichtungsvideo und den Schritten für privaten Zugriff oder einen öffentlichen HTTPS-Hostnamen.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/remote-access/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="So greifst du aus der Ferne auf deinen Android-Heimserver zu | Homedroid">
+<meta name="twitter:description" content="Greife aus der Ferne mit Tailscale oder Cloudflare Tunnel auf deinen Android-Heimserver zu. Folge dem Einrichtungsvideo und den Schritten für privaten Zugriff oder einen öffentlichen HTTPS-Hostnamen.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So greifst du aus der Ferne auf deinen Android-Heimserver zu",
+  "description": "Erreiche deinen Android-Heimserver von unterwegs mit Tailscale oder veröffentliche eine Web-App mit Cloudflare Tunnel. Beide verbinden sich vom Handy nach außen und funktionieren hinter CGNAT ohne Portweiterleitung am Router.",
+  "url": "https://homedroid.seltiv.com/de/guides/remote-access/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/remote-access/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Für privaten Zugriff Tailscale einschalten",
+      "text": "Schalte unter „Module“ Tailscale ein. Wähle einen Gerätenamen, lass „Auth-Schlüssel“ leer, um einen Anmeldelink zu nutzen, und wähle „Einschalten“. Homedroid bringt Tailscale mit; auf dem Server-Handy ist keine separate Tailscale-App nötig.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Anmelden und verbinden",
+      "text": "Wähle auf der Karte „Bei Tailscale anmelden“, melde dich an und verbinde das Handy mit deinem Tailnet. Genehmige das Handy in der Tailscale-Admin-Konsole, falls dein Netzwerk es verlangt. Warte auf „Verbunden“ und die 100.x.y.z-Adresse.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Das Handy von einem anderen Gerät aus öffnen",
+      "text": "Öffne mit verbundenem Tailscale auf deinem Computer http://:8800. Nutze für jede App ihren eigenen Port, etwa 8096 für Jellyfin. Mit MagicDNS kannst du auch den Gerätenamen verwenden.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Für eine öffentliche Seite einen Cloudflare-Tunnel anlegen",
+      "text": "Lege in Cloudflare Zero Trust einen Cloudflared-Tunnel an. Kopiere aus dem Connector-Befehl nur das lange Token nach --token. Schalte in den Modulen von Homedroid „Cloudflare Tunnel“ ein, füge das Token ein und wähle „Einschalten“.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den öffentlichen Hostnamen hinzufügen",
+      "text": "Füge in Cloudflare einen öffentlichen Hostnamen oder eine veröffentlichte Anwendungsroute hinzu. Wähle HTTP und die lokale Dienstadresse, etwa http://localhost:8080 für Webhosting. Nutze den eigenen Port der App, wenn du sie direkt veröffentlichst.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-5"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den vorgesehenen Zugriff testen",
+      "text": "Probiere die private Adresse von einem Gerät in deinem Tailnet oder den öffentlichen Hostnamen von einer anderen Verbindung aus. Wenn du das Dashboard auf Port 8800 veröffentlichst, setze eine Cloudflare-Access-Richtlinie davor und lass das Dashboard-Passwort aktiviert.",
+      "url": "https://homedroid.seltiv.com/de/guides/remote-access/#step-6"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/remote-access/#video",
+  "name": "Von überall auf deinen Server zugreifen",
+  "description": "Privater Zugriff mit Tailscale oder eine Website mit einem Cloudflare Tunnel im Internet veröffentlichen, ohne Ports am Router zu öffnen.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-remote-access.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-remote-access.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/remote-access/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Von überall auf deinen Server zugreifen</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>So greifst du aus der Ferne auf deinen Android-Heimserver zu</h1>
+<p class="lead">Erreiche deinen Android-Heimserver von unterwegs mit Tailscale oder veröffentliche eine Web-App mit Cloudflare Tunnel. Beide verbinden sich vom Handy nach außen und funktionieren hinter CGNAT ohne Portweiterleitung am Router.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-remote-access.webp" width="1280" height="800" aria-label="Von überall auf deinen Server zugreifen">
+<source src="/media/guide-remote-access.webm" type="video/webm">
+<p><a href="/media/guide-remote-access.webm">Lade das Einrichtungsvideo herunter</a> oder folge den schriftlichen Schritten unten.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Ein laufender Homedroid-Server mit Internetzugang.</li><li>Für privaten Zugriff: ein Tailscale-Konto und Tailscale auf den Geräten, von denen aus du zugreifst. Für eine öffentliche Seite: ein Cloudflare-Konto und eine Domain mit Cloudflare-DNS.</li></ul>
+<h2>So greifst du aus der Ferne auf deinen Android-Heimserver zu: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>Für privaten Zugriff Tailscale einschalten</h3><p>Schalte unter „Module“ Tailscale ein. Wähle einen Gerätenamen, lass „Auth-Schlüssel“ leer, um einen Anmeldelink zu nutzen, und wähle „Einschalten“. Homedroid bringt Tailscale mit; auf dem Server-Handy ist keine separate Tailscale-App nötig.</p></li>
+<li id="step-2"><h3>Anmelden und verbinden</h3><p>Wähle auf der Karte „Bei Tailscale anmelden“, melde dich an und verbinde das Handy mit deinem Tailnet. Genehmige das Handy in der Tailscale-Admin-Konsole, falls dein Netzwerk es verlangt. Warte auf „Verbunden“ und die 100.x.y.z-Adresse.</p></li>
+<li id="step-3"><h3>Das Handy von einem anderen Gerät aus öffnen</h3><p>Öffne mit verbundenem Tailscale auf deinem Computer http://<phone-tailscale-ip>:8800. Nutze für jede App ihren eigenen Port, etwa 8096 für Jellyfin. Mit MagicDNS kannst du auch den Gerätenamen verwenden.</p></li>
+<li id="step-4"><h3>Für eine öffentliche Seite einen Cloudflare-Tunnel anlegen</h3><p>Lege in Cloudflare Zero Trust einen Cloudflared-Tunnel an. Kopiere aus dem Connector-Befehl nur das lange Token nach --token. Schalte in den Modulen von Homedroid „Cloudflare Tunnel“ ein, füge das Token ein und wähle „Einschalten“.</p></li>
+<li id="step-5"><h3>Den öffentlichen Hostnamen hinzufügen</h3><p>Füge in Cloudflare einen öffentlichen Hostnamen oder eine veröffentlichte Anwendungsroute hinzu. Wähle HTTP und die lokale Dienstadresse, etwa http://localhost:8080 für Webhosting. Nutze den eigenen Port der App, wenn du sie direkt veröffentlichst.</p></li>
+<li id="step-6"><h3>Den vorgesehenen Zugriff testen</h3><p>Probiere die private Adresse von einem Gerät in deinem Tailnet oder den öffentlichen Hostnamen von einer anderen Verbindung aus. Wenn du das Dashboard auf Port 8800 veröffentlichst, setze eine Cloudflare-Access-Richtlinie davor und lass das Dashboard-Passwort aktiviert.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">Tailscale</th><td>40–80 MB</td><td><span class="cpu medium">mittel</span></td><td>Verschlüsselt den Verkehr per Software, daher beschäftigen große Übertragungen einen Kern.</td></tr><tr><th scope="row">Cloudflare Tunnel</th><td>30–60 MB</td><td><span class="cpu low">niedrig</span></td><td>Wächst mit dem Datenverkehr, den er trägt.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>Nutze Tailscale für private Admin-Werkzeuge. Ein Cloudflare-Hostname ist öffentlich, solange du keine Zugriffsbeschränkungen hinzufügst.</li><li>Halte Tunnel-Token und Auth-Schlüssel geheim. Wartet das Tailscale-Handy auf Genehmigung, sieh in der Admin-Konsole nach, bevor du Homedroid-Einstellungen änderst.</li><li>Für privates HTTPS bieten die Tailscale-Einstellungen „Nur Tailnet (Tailscale Serve)“. Aktiviere zuerst MagicDNS und HTTPS-Zertifikate in Tailscale. „Öffentliches Internet (Tailscale Funnel)“ macht die Adresse öffentlich.</li><li>ZeroTier ist auf einem Handy ohne Root keine Option. Tailscale funktioniert hier, weil sein Daemon im Userspace läuft; der Dienst von ZeroTier stellt ein Netzwerk als TUN/TAP-Schnittstelle bereit, und Android gibt ein TUN-Gerät nur an eine App, die über <code>VpnService</code> den VPN-Platz des Handys belegt, was Homedroid nicht tut. Alpine hat außerdem nach 3.17 aufgehört, <code>zerotier-one</code> zu paketieren. Nutze Tailscale für privaten Zugriff oder Cloudflare Tunnel für eine öffentliche Adresse.</li></ul>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/domains/">Eine eigene Domain verwenden</a></li>
+<li><a href="/de/guides/adguard/">Werbung auf allen Geräten mit AdGuard Home blockieren</a></li>
+<li><a href="/de/guides/deploy/">Eine Website oder App von GitHub deployen</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

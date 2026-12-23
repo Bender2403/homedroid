@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So deployst du eine GitHub-Website auf einem Android-Handy | Homedroid</title>
+<meta name="description" content="Deploye eine GitHub-Website auf einem Android-Handy mit Homedroid. Lege Build-Befehle fest, prüfe Pipelines und verbinde Deploy-Hooks. Videoanleitung mit schriftlichen Schritten.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/deploy/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/deploy/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/deploy/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/deploy/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="So deployst du eine GitHub-Website auf einem Android-Handy | Homedroid">
+<meta property="og:description" content="Deploye eine GitHub-Website auf einem Android-Handy mit Homedroid. Lege Build-Befehle fest, prüfe Pipelines und verbinde Deploy-Hooks. Videoanleitung mit schriftlichen Schritten.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/deploy/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="So deployst du eine GitHub-Website auf einem Android-Handy | Homedroid">
+<meta name="twitter:description" content="Deploye eine GitHub-Website auf einem Android-Handy mit Homedroid. Lege Build-Befehle fest, prüfe Pipelines und verbinde Deploy-Hooks. Videoanleitung mit schriftlichen Schritten.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So deployst du eine GitHub-Website auf einem Android-Handy",
+  "description": "Deploye eine Website von GitHub mit Homedroid auf ein altes Android-Handy. Gib Repository und Build-Befehle ein, verfolge das Deployment-Protokoll und nutze einen Deploy-Hook, um spätere Pushes zu veröffentlichen.",
+  "url": "https://homedroid.seltiv.com/de/guides/deploy/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/deploy/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Das Deployment anlegen",
+      "text": "Öffne „Deployments“ → „Neues Deployment“. Wähle „Aus Git“. Gib Name, Port, Repository-URL und Branch ein.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Laufzeit und Befehle festlegen",
+      "text": "Wähle die Laufzeit und gib je nach Bedarf Build-Befehl, Start-Befehl und Umgebungsvariablen des Projekts ein. Wähle „Erstellen“, um das Deployment zu starten.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Die einmaligen Geheimnisse sichern",
+      "text": "Kopiere das Deploy-Token und das GitHub-Webhook-Geheimnis an einen sicheren Ort, wenn sie angezeigt werden. Sie werden nur einmal angezeigt; du kannst sie auf dem Tab „Deploy-Hooks“ des Deployments ersetzen.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Build und Pipeline prüfen",
+      "text": "Öffne das Deployment und verfolge sein Protokoll. Der Tab „Pipelines“ zeigt die Ergebnisse und die Ausgabe der Schritte. Lege alle Prüfungen fest, die dein Projekt braucht, bevor du dich auf ein automatisches Deployment verlässt.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "GitHub-Pushes verbinden",
+      "text": "Öffne „Deploy-Hooks“, um die Webhook-Adresse zu finden. Füge im GitHub-Repository einen Webhook mit dieser URL, application/json, dem gespeicherten Webhook-Geheimnis und Push-Ereignissen hinzu. Pushes auf den konfigurierten Branch deployen es neu.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-5"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Eine Änderung testen",
+      "text": "Pushe eine kleine Änderung, sieh zu, wie das Deployment fertig wird, und öffne dann die Seite unter ihrem Port oder der konfigurierten Domain. Für ein CI-Skript wartet der per Token authentifizierte Deploy-Hook mit ?wait=1 auf das Ergebnis.",
+      "url": "https://homedroid.seltiv.com/de/guides/deploy/#step-6"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/deploy/#video",
+  "name": "Eine Website oder App von GitHub deployen",
+  "description": "Richte ein Deployment auf ein Repository, beobachte die Build-Pipeline und deploye bei jedem Push mit einem Deploy-Hook neu.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-deploy.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-deploy.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/deploy/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Eine Website oder App von GitHub deployen</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>So deployst du eine GitHub-Website auf einem Android-Handy</h1>
+<p class="lead">Deploye eine Website von GitHub mit Homedroid auf ein altes Android-Handy. Gib Repository und Build-Befehle ein, verfolge das Deployment-Protokoll und nutze einen Deploy-Hook, um spätere Pushes zu veröffentlichen.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-deploy.webp" width="1280" height="800" aria-label="Eine Website oder App von GitHub deployen">
+<source src="/media/guide-deploy.webm" type="video/webm">
+<p><a href="/media/guide-deploy.webm">Lade das Einrichtungsvideo herunter</a> oder folge den schriftlichen Schritten unten.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Ein laufender Homedroid-Server, Internetzugang und ein Repository, das sich mit einer unterstützten Laufzeit bauen lässt.</li><li>Ein freier Port ab 1024. Für CI oder GitHub-Webhooks müssen der Runner oder GitHub das Handy über die von dir eingerichtete Zugangsroute erreichen können.</li></ul>
+<h2>So deployst du eine GitHub-Website auf einem Android-Handy: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>Das Deployment anlegen</h3><p>Öffne „Deployments“ → „Neues Deployment“. Wähle „Aus Git“. Gib Name, Port, Repository-URL und Branch ein.</p></li>
+<li id="step-2"><h3>Laufzeit und Befehle festlegen</h3><p>Wähle die Laufzeit und gib je nach Bedarf Build-Befehl, Start-Befehl und Umgebungsvariablen des Projekts ein. Wähle „Erstellen“, um das Deployment zu starten.</p></li>
+<li id="step-3"><h3>Die einmaligen Geheimnisse sichern</h3><p>Kopiere das Deploy-Token und das GitHub-Webhook-Geheimnis an einen sicheren Ort, wenn sie angezeigt werden. Sie werden nur einmal angezeigt; du kannst sie auf dem Tab „Deploy-Hooks“ des Deployments ersetzen.</p></li>
+<li id="step-4"><h3>Build und Pipeline prüfen</h3><p>Öffne das Deployment und verfolge sein Protokoll. Der Tab „Pipelines“ zeigt die Ergebnisse und die Ausgabe der Schritte. Lege alle Prüfungen fest, die dein Projekt braucht, bevor du dich auf ein automatisches Deployment verlässt.</p></li>
+<li id="step-5"><h3>GitHub-Pushes verbinden</h3><p>Öffne „Deploy-Hooks“, um die Webhook-Adresse zu finden. Füge im GitHub-Repository einen Webhook mit dieser URL, application/json, dem gespeicherten Webhook-Geheimnis und Push-Ereignissen hinzu. Pushes auf den konfigurierten Branch deployen es neu.</p></li>
+<li id="step-6"><h3>Eine Änderung testen</h3><p>Pushe eine kleine Änderung, sieh zu, wie das Deployment fertig wird, und öffne dann die Seite unter ihrem Port oder der konfigurierten Domain. Für ein CI-Skript wartet der per Token authentifizierte Deploy-Hook mit ?wait=1 auf das Ergebnis.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">Webhosting</th><td>40–60 MB</td><td><span class="cpu low">niedrig</span></td><td>Wächst mit dem Datenverkehr deiner Seiten.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>Die Schätzung für Webhosting unten betrifft den Webserver; deine Build-Werkzeuge und die laufende Anwendung brauchen zusätzlichen Speicher und CPU.</li><li>Ein fehlgeschlagener Pipeline-Schritt stoppt das Deployment und lässt die vorherige Version laufen. Prüfe die Ausgabe des fehlgeschlagenen Schritts, bevor du es erneut versuchst.</li><li>„Neu deployen, wenn sich der Branch ändert“ fragt alle fünf Minuten ab; ein GitHub-Webhook ist ein separater Auslöser. Privater Tailscale-Zugriff funktioniert für einen verbundenen CI-Runner, aber ein GitHub-Webhook braucht einen öffentlich erreichbaren Endpunkt.</li></ul>
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/guides/deploy-hooks.md">Lies die schriftliche Anleitung auf GitHub</a> für mehr Details.</p>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/domains/">Eine eigene Domain verwenden</a></li>
+<li><a href="/de/guides/remote-access/">Von überall auf deinen Server zugreifen</a></li>
+<li><a href="/de/guides/alpine-packages/">Weitere Linux-Software mit apk installieren</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

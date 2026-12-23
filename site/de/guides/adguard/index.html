@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdGuard Home auf einem Android-Handy ohne Root betreiben | Homedroid</title>
+<meta name="description" content="Betreibe AdGuard Home auf einem Android-Handy ohne Root. Filtere DNS über Tailscale oder einen Router mit eigenem Port und teste, ob Anfragen das Handy erreichen.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/adguard/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/adguard/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/adguard/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/adguard/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="AdGuard Home auf einem Android-Handy ohne Root betreiben | Homedroid">
+<meta property="og:description" content="Betreibe AdGuard Home auf einem Android-Handy ohne Root. Filtere DNS über Tailscale oder einen Router mit eigenem Port und teste, ob Anfragen das Handy erreichen.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/adguard/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AdGuard Home auf einem Android-Handy ohne Root betreiben | Homedroid">
+<meta name="twitter:description" content="Betreibe AdGuard Home auf einem Android-Handy ohne Root. Filtere DNS über Tailscale oder einen Router mit eigenem Port und teste, ob Anfragen das Handy erreichen.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "AdGuard Home auf einem Android-Handy ohne Root betreiben",
+  "description": "Betreibe AdGuard Home mit Homedroid auf einem Android-Handy, um DNS-Anfragen deiner Geräte zu filtern. Es lauscht ohne Root auf Port 1053; Tailscale oder ein Router mit eigenem DNS-Port kann die Anfragen deiner Geräte dorthin schicken.",
+  "url": "https://homedroid.seltiv.com/de/guides/adguard/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/adguard/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "AdGuard Home installieren",
+      "text": "Öffne „Module“ und wähle bei AdGuard Home „Installieren“. Warte, bis es läuft, und wähle dann „Öffnen“. Die Weboberfläche läuft auf Port 3000; nutze den auf der Karte angezeigten Login.",
+      "url": "https://homedroid.seltiv.com/de/guides/adguard/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den Filter prüfen",
+      "text": "Sieh dir in AdGuard Home die Sperrlisten und das Anfrageprotokoll an. Probiere an einem Computer mit installiertem dig: dig @<phone-ip> -p 1053 doubleclick.net. Ein blockiertes Ergebnis sollte mit dem eingestellten Sperrmodus 0.0.0.0 zurückgeben.",
+      "url": "https://homedroid.seltiv.com/de/guides/adguard/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Tailscale-Clients verbinden",
+      "text": "Aktiviere das Tailscale-Modul des Handys und verbinde es. Füge auf der DNS-Verwaltungsseite von Tailscale einen eigenen Nameserver mit der 100.x.y.z-Adresse des Handys hinzu und aktiviere dann „Override DNS servers“. Homedroid leitet den Tailnet-DNS-Port 53 an Port 1053 von AdGuard weiter.",
+      "url": "https://homedroid.seltiv.com/de/guides/adguard/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Oder einen kompatiblen Router konfigurieren",
+      "text": "Wenn du stattdessen dein LAN nutzt, stelle den Upstream-DNS deines Routers auf die Adresse und den Port 1053 des Handys ein. Gib dem Handy eine DHCP-Reservierung, damit seine Adresse gleich bleibt. Dafür braucht es einen Router, der neben der Adresse auch den Port unterstützt.",
+      "url": "https://homedroid.seltiv.com/de/guides/adguard/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Prüfen, ob Anfragen ankommen",
+      "text": "Surfe von einem konfigurierten Client aus und sieh im Anfrageprotokoll von AdGuard Home nach. Tailnet-Anfragen erscheinen als 127.0.0.1. Passe die Sperrlisten an oder füge eine Ausnahme hinzu, wenn eine benötigte Domain blockiert wird.",
+      "url": "https://homedroid.seltiv.com/de/guides/adguard/#step-5"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/adguard/#video",
+  "name": "Werbung auf allen Geräten mit AdGuard Home blockieren",
+  "description": "Installiere AdGuard Home, melde dich an und richte deine Geräte oder dein Tailnet für DNS auf das Handy aus.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-adguard.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-adguard.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/adguard/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Werbung auf allen Geräten mit AdGuard Home blockieren</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>AdGuard Home auf einem Android-Handy ohne Root betreiben</h1>
+<p class="lead">Betreibe AdGuard Home mit Homedroid auf einem Android-Handy, um DNS-Anfragen deiner Geräte zu filtern. Es lauscht ohne Root auf Port 1053; Tailscale oder ein Router mit eigenem DNS-Port kann die Anfragen deiner Geräte dorthin schicken.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-adguard.webp" width="1280" height="800" aria-label="Werbung auf allen Geräten mit AdGuard Home blockieren">
+<source src="/media/guide-adguard.webm" type="video/webm">
+<p><a href="/media/guide-adguard.webm">Lade das Einrichtungsvideo herunter</a> oder folge den schriftlichen Schritten unten.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Ein laufender Homedroid-Server und Platz für die Sperrlisten von AdGuard Home.</li><li>Entweder Tailscale auf den Client-Geräten oder ein Router/DNS-Client, der einen eigenen Upstream-Port akzeptiert. Eine gewöhnliche DNS-Einstellung nur mit IP versucht Port 53 und erreicht das Handy nicht direkt.</li></ul>
+<h2>AdGuard Home auf einem Android-Handy ohne Root betreiben: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>AdGuard Home installieren</h3><p>Öffne „Module“ und wähle bei AdGuard Home „Installieren“. Warte, bis es läuft, und wähle dann „Öffnen“. Die Weboberfläche läuft auf Port 3000; nutze den auf der Karte angezeigten Login.</p></li>
+<li id="step-2"><h3>Den Filter prüfen</h3><p>Sieh dir in AdGuard Home die Sperrlisten und das Anfrageprotokoll an. Probiere an einem Computer mit installiertem dig: dig @<phone-ip> -p 1053 doubleclick.net. Ein blockiertes Ergebnis sollte mit dem eingestellten Sperrmodus 0.0.0.0 zurückgeben.</p></li>
+<li id="step-3"><h3>Tailscale-Clients verbinden</h3><p>Aktiviere das Tailscale-Modul des Handys und verbinde es. Füge auf der DNS-Verwaltungsseite von Tailscale einen eigenen Nameserver mit der 100.x.y.z-Adresse des Handys hinzu und aktiviere dann „Override DNS servers“. Homedroid leitet den Tailnet-DNS-Port 53 an Port 1053 von AdGuard weiter.</p></li>
+<li id="step-4"><h3>Oder einen kompatiblen Router konfigurieren</h3><p>Wenn du stattdessen dein LAN nutzt, stelle den Upstream-DNS deines Routers auf die Adresse und den Port 1053 des Handys ein. Gib dem Handy eine DHCP-Reservierung, damit seine Adresse gleich bleibt. Dafür braucht es einen Router, der neben der Adresse auch den Port unterstützt.</p></li>
+<li id="step-5"><h3>Prüfen, ob Anfragen ankommen</h3><p>Surfe von einem konfigurierten Client aus und sieh im Anfrageprotokoll von AdGuard Home nach. Tailnet-Anfragen erscheinen als 127.0.0.1. Passe die Sperrlisten an oder füge eine Ausnahme hinzu, wenn eine benötigte Domain blockiert wird.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">AdGuard Home</th><td>40–100 MB</td><td><span class="cpu low">niedrig</span></td><td>Größere Sperrlisten brauchen mehr Speicher.</td></tr><tr><th scope="row">Tailscale</th><td>40–80 MB</td><td><span class="cpu medium">mittel</span></td><td>Verschlüsselt den Verkehr per Software, daher beschäftigen große Übertragungen einen Kern.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>DNS-Filterung kann keine Werbung blockieren, die vom selben Hostnamen wie der Inhalt ausgeliefert wird, etwa viele YouTube-Anzeigen.</li><li>Der verschlüsselte DNS eines Browsers kann diese Einrichtung umgehen. Prüfe diese Browser-Einstellung, wenn seine Anfragen nie im Anfrageprotokoll auftauchen.</li><li>Ist das Handy offline, können Clients, die es für DNS nutzen, die Namensauflösung verlieren. Deaktiviere „Override DNS servers“ oder stelle die bisherige DNS-Einstellung des Routers wieder her, solange das Handy weg ist.</li></ul>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/remote-access/">Von überall auf deinen Server zugreifen</a></li>
+<li><a href="/de/guides/apps/">Apps installieren und festlegen, wo ihre Daten liegen</a></li>
+<li><a href="/de/guides/wifi-repeater/">Das Internet des Handys mit dem WLAN-Repeater teilen</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android-Handy als Webcam unter Linux, Windows oder macOS nutzen | Homedroid</title>
+<meta name="description" content="Nutze ein Android-Handy als Webcam unter Linux, Windows oder macOS mit Homedroid Desktop. Linux mit v4l2loopback, experimentelle Windows-11-Kamera und OBS-Einrichtung.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/desktop/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/desktop/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/desktop/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/desktop/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="Android-Handy als Webcam unter Linux, Windows oder macOS nutzen | Homedroid">
+<meta property="og:description" content="Nutze ein Android-Handy als Webcam unter Linux, Windows oder macOS mit Homedroid Desktop. Linux mit v4l2loopback, experimentelle Windows-11-Kamera und OBS-Einrichtung.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/desktop/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Android-Handy als Webcam unter Linux, Windows oder macOS nutzen | Homedroid">
+<meta name="twitter:description" content="Nutze ein Android-Handy als Webcam unter Linux, Windows oder macOS mit Homedroid Desktop. Linux mit v4l2loopback, experimentelle Windows-11-Kamera und OBS-Einrichtung.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Android-Handy als Webcam unter Linux, Windows oder macOS nutzen | Homedroid",
+  "description": "Homedroid Desktop verbindet die Kamera deines Android-Handys mit deinem Computer. Linux bekommt eine v4l2loopback-Webcam, Windows 11 eine experimentelle virtuelle Kamera, und jede Plattform erhält einen lokalen Stream für OBS.",
+  "url": "https://homedroid.seltiv.com/de/desktop/",
+  "dateModified": "2026-11-25",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  },
+  "inLanguage": "de"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Homedroid",
+      "item": "https://homedroid.seltiv.com/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Android-Handy als Webcam unter Linux, Windows oder macOS nutzen | Homedroid",
+      "item": "https://homedroid.seltiv.com/de/desktop/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://homedroid.seltiv.com/desktop/#app",
+  "name": "Homedroid Desktop",
+  "url": "https://homedroid.seltiv.com/de/desktop/",
+  "softwareVersion": "1.3.0",
+  "operatingSystem": [
+    "Linux",
+    "Windows",
+    "macOS"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://github.com/sudiptacmd/homedroid/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0",
+  "screenshot": "https://homedroid.seltiv.com/media/phone-macropads-oled.webp",
+  "author": {
+    "@id": "https://homedroid.seltiv.com/#author"
+  },
+  "featureList": [
+    "Kabellose Handy-Webcam",
+    "Linux-Ausgabe über v4l2loopback",
+    "Experimentelle virtuelle Kamera für Windows 11",
+    "Lokaler MJPEG-Stream für OBS",
+    "MacroPads-Desktop-Aktionen"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article">
+<nav class="breadcrumb" aria-label="Brotkrumen"> <a href="/de/">Homedroid</a> <span>/</span>Android-Handy als Webcam unter Linux, Windows oder macOS nutzen</nav>
+<span class="eyebrow">HOMEDROID / 1.3.0</span>
+<h1>Nutze dein Android-Handy als Webcam unter Linux, Windows oder macOS.</h1>
+<p class="lead">Homedroid Desktop verbindet die Kamera deines Android-Handys mit deinem Computer. Linux bekommt eine v4l2loopback-Webcam, Windows 11 eine experimentelle virtuelle Kamera, und jede Plattform erhält einen lokalen Stream für OBS.</p>
+<div class="desktop-flow">
+<span>Handy-Kamera<br> <strong>Android 8+</strong> </span>
+<span aria-hidden="true">→</span>
+<span>Homedroid Desktop<br> <strong>Linux / Windows / macOS</strong> </span>
+</div>
+<h2>Homedroid Desktop herunterladen</h2>
+<p>Das Rust-Begleitprogramm ist unter Linux etwa 1 MB groß und braucht keine separate Laufzeitumgebung. Es führt außerdem die <a href="/de/macropads/">MacroPads-Tasten von deinem Handy</a> aus.</p>
+<div class="downloads">
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-desktop-v1.3.0-linux-x86_64.tar.gz">
+<span>Linux</span>
+<strong>x86_64 <span aria-hidden="true">↗</span>
+</strong>
+<small>tar.gz · <span class="os-hint">1.3.0</span>
+</small>
+</a>
+<a class="download" data-os="linux" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-desktop-v1.3.0-linux-aarch64.tar.gz">
+<span>Linux</span>
+<strong>ARM64 <span aria-hidden="true">↗</span>
+</strong>
+<small>tar.gz · <span class="os-hint">1.3.0</span>
+</small>
+</a>
+<a class="download" data-os="windows" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-desktop-v1.3.0-windows-x86_64.zip">
+<span>Windows</span>
+<strong>x86_64 <span aria-hidden="true">↗</span>
+</strong>
+<small>zip · <span class="os-hint">1.3.0</span>
+</small>
+</a>
+<a class="download" data-os="macos" href="https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-desktop-v1.3.0-macos-universal.tar.gz">
+<span>macOS</span>
+<strong>Universell <span aria-hidden="true">↗</span> </strong>
+<small>tar.gz · <span class="os-hint">1.3.0</span>
+</small>
+</a>
+</div>
+<p class="fine" id="os-note">Wähle dein Betriebssystem und deine CPU. Alle vier Downloads bleiben verfügbar.</p>
+<p>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Homedroid Desktop aus dem Release 1.3.0 herunterladen</a>
+</p>
+<h2>Dein Android-Handy als Webcam einrichten</h2>
+<ol>
+<li>Starte den Server von Homedroid. Öffne Werkzeuge → MacroPads, tippe auf das Computer-Symbol und dann auf „Computer koppeln“.</li>
+<li>Entpacke Homedroid Desktop und starte es. Die lokale Steuerseite öffnet sich unter <code>http://127.0.0.1:8891</code>. Gib die Adresse des Handys und den sechsstelligen Code ein; der Code läuft nach fünf Minuten ab.</li>
+<li>Aktiviere am Handy „Desktop-Webcam“ und erteile die Kameraberechtigung. Wähle im Begleitprogramm Kamera, Auflösung und Bildrate.</li>
+<li>Wähle in deiner Anruf-App „Homedroid Camera“ oder füge den Stream in OBS hinzu.</li>
+</ol>
+<pre>
+<code>homedroid-desktop pair 192.168.1.20 123456
+homedroid-desktop webcam --camera back --size 1280x720 --fps 30
+homedroid-desktop status</code>
+</pre>
+<h2>Linux-Webcam: v4l2loopback</h2>
+<p>Installiere v4l2loopback für deine Distribution und lade es dann. Unter Debian oder Ubuntu:</p>
+<pre>
+<code>sudo apt install v4l2loopback-dkms
+sudo modprobe v4l2loopback exclusive_caps=1 card_label="Homedroid Camera"</code>
+</pre>
+<p>Ohne das Kernelmodul funktionieren die lokale Vorschau und der Netzwerk-Stream weiterhin. Dieses Modul auf der Computerseite erfordert kein Rooten des Handys.</p>
+<h2>Virtuelle Kamera unter Windows 11: Beta</h2>
+<p>Lege <code>homedroid-desktop.exe</code> und <code>homedroid_vcam.dll</code> im selben Ordner ab. Führe in einer Administrator-Eingabeaufforderung einmalig <code>homedroid-desktop.exe install-camera</code> aus. Starte danach die Webcam wie gewohnt und wähle in deiner App „Homedroid Camera“. Sie bietet 1280x720 bei 30 fps in NV12, YUY2 und RGB32. Getestet wurde sie unter Windows 11 mit WinRT-, Media-Foundation- und DirectShow-Apps, aber noch nicht in Teams oder Zoom selbst.</p>
+<h2>macOS, Windows 10 und OBS</h2>
+<p>Füge <code>http://127.0.0.1:8891/stream</code> als Browser-Quelle in OBS oder als Medienquelle mit deaktivierter lokaler Datei hinzu. Starte die OBS Virtual Camera, um sie in Anrufen zu nutzen. Homedroid liefert keine signierte macOS-Kameraerweiterung mit.</p>
+<h2>Grenzen bei Verbindung und Kamera</h2>
+<p>Der Computer verbindet sich mit dem Dashboard-Port des Handys, 8800. Nutze ein vertrauenswürdiges LAN oder Tailscale; direktes HTTP verschlüsselt weder Frames noch Kopplungs-Token. Die lokale Steuerseite bindet nur an 127.0.0.1. Ein Handy kann jeweils einen Webcam-Stream liefern, und IPCam und Desktop-Webcam können die Kamera nicht gleichzeitig belegen.</p>
+<p>Bildgröße und Bildrate hängen vom Handy ab. Langsame Verbindungen bekommen das neueste Bild statt einer wachsenden Warteschlange. Das Kamera-Panel in Homedroid Desktop stellt Zoom, Taschenlampe, Fokus (auch Tippen zum Fokussieren), Belichtung, Weißabgleich, Drehung und Spiegelung ein und zeigt nur die Regler, die die Kamera deines Handys unterstützt. Speichere eine Einstellung als Preset, etwa „Schreibtisch“ oder „Wenig Licht“.</p>
+<img src="/media/phone-macropads-oled.webp" alt="Koppel ein Android-Handy mit Homedroid Desktop für Webcam und MacroPads" width="540" height="1200" class="article-phone" loading="lazy" decoding="async">
+<p> <a href="https://github.com/sudiptacmd/homedroid/blob/main/desktop/README.md">Vollständige Desktop-Einrichtung, Berechtigungen und Fehlerbehebung</a> · <a href="https://github.com/sudiptacmd/homedroid/blob/main/docs/desktop-protocol.md">Desktop-Protokoll</a> </p>
+<aside class="article-cta">
+<h2>Starte mit dem Handy, das du hast.</h2>
+<a class="button primary" href="/de/#download">Homedroid herunterladen</a>
+<a href="/de/faq/">Anforderungen und FAQ</a>
+</aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

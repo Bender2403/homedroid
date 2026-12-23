@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So installierst du Jellyfin und andere Server-Apps auf Android | Homedroid</title>
+<meta name="description" content="Installiere Jellyfin und andere Server-Apps auf Android mit Homedroid. Prüfe den Speicher- und CPU-Bedarf, wähle einen Speicherort für Medien und verwalte Apps im Dashboard.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/apps/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/apps/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/apps/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/apps/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="So installierst du Jellyfin und andere Server-Apps auf Android | Homedroid">
+<meta property="og:description" content="Installiere Jellyfin und andere Server-Apps auf Android mit Homedroid. Prüfe den Speicher- und CPU-Bedarf, wähle einen Speicherort für Medien und verwalte Apps im Dashboard.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/apps/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="So installierst du Jellyfin und andere Server-Apps auf Android | Homedroid">
+<meta name="twitter:description" content="Installiere Jellyfin und andere Server-Apps auf Android mit Homedroid. Prüfe den Speicher- und CPU-Bedarf, wähle einen Speicherort für Medien und verwalte Apps im Dashboard.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So installierst du Jellyfin und andere Server-Apps auf Android",
+  "description": "Installiere Jellyfin und andere Server-Apps auf einem alten Android-Handy über die Modul-Seite von Homedroid. Sieh dir zuerst die Speicherschätzung an und wähle dann, wo die Medien der App liegen.",
+  "url": "https://homedroid.seltiv.com/de/guides/apps/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/apps/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Eine App unter „Module“ auswählen",
+      "text": "Öffne „Module“. Jede Karte zeigt Status, Port und typischen Speicher- und CPU-Bedarf der App. Jellyfin ist eine gute erste Wahl für eine Mediathek.",
+      "url": "https://homedroid.seltiv.com/de/guides/apps/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Installieren und öffnen",
+      "text": "Wähle auf der Karte der App „Installieren“. Warte, bis „läuft“ angezeigt wird, und wähle dann „Öffnen“. Schließe die erste Einrichtung der App selbst ab und lege ihr Login an.",
+      "url": "https://homedroid.seltiv.com/de/guides/apps/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den Speicherort der Mediathek am Handy wählen",
+      "text": "Nutze die Speicherort-Auswahl der App in der Handy-App, um internen Speicher, eine microSD-Karte oder ein USB-Laufwerk zu wählen. Befolge die Erklärung der Auswahl dazu, was verschoben wird und welche Berechtigungen nötig sind.",
+      "url": "https://homedroid.seltiv.com/de/guides/apps/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den Speicherort prüfen und Dateien hinzufügen",
+      "text": "Prüfe im Dashboard den Speicherort auf der Modulkarte. Öffne „Dateien“, um Medien an diesen Ort hochzuladen. Jellyfin und qBittorrent teilen sich den Ordner „Media“.",
+      "url": "https://homedroid.seltiv.com/de/guides/apps/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Die App verwalten",
+      "text": "Nutze den Schalter auf der Karte, um die App aus- oder einzuschalten. Wähle „Aktualisieren“, wenn Homedroid eine neuere App-Version bereitstellt. „Daten löschen“ und „Entfernen“ sind destruktiv; lies die Bestätigung, bevor du fortfährst.",
+      "url": "https://homedroid.seltiv.com/de/guides/apps/#step-5"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/apps/#video",
+  "name": "Apps installieren und festlegen, wo ihre Daten liegen",
+  "description": "Installiere Jellyfin oder eine beliebige App aus der Bibliothek, sieh nach, was sie an Speicher und CPU braucht, und verschiebe ihre Mediathek auf eine SD-Karte oder ein USB-Laufwerk.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-apps.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-apps.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/apps/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Apps installieren und festlegen, wo ihre Daten liegen</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>So installierst du Jellyfin und andere Server-Apps auf Android</h1>
+<p class="lead">Installiere Jellyfin und andere Server-Apps auf einem alten Android-Handy über die Modul-Seite von Homedroid. Sieh dir zuerst die Speicherschätzung an und wähle dann, wo die Medien der App liegen.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-apps.webp" width="1280" height="800" aria-label="Apps installieren und festlegen, wo ihre Daten liegen">
+<source src="/media/guide-apps.webm" type="video/webm">
+<p><a href="/media/guide-apps.webm">Lade das Einrichtungsvideo herunter</a> oder folge den schriftlichen Schritten unten.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Ein laufender Homedroid-Server und ein Dashboard-Login.</li><li>Platz für den App-Download und ihre Mediathek. Für Wechselspeicher schließe ein unterstütztes USB-OTG-Laufwerk an oder setze eine microSD-Karte ein.</li></ul>
+<h2>So installierst du Jellyfin und andere Server-Apps auf Android: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>Eine App unter „Module“ auswählen</h3><p>Öffne „Module“. Jede Karte zeigt Status, Port und typischen Speicher- und CPU-Bedarf der App. Jellyfin ist eine gute erste Wahl für eine Mediathek.</p></li>
+<li id="step-2"><h3>Installieren und öffnen</h3><p>Wähle auf der Karte der App „Installieren“. Warte, bis „läuft“ angezeigt wird, und wähle dann „Öffnen“. Schließe die erste Einrichtung der App selbst ab und lege ihr Login an.</p></li>
+<li id="step-3"><h3>Den Speicherort der Mediathek am Handy wählen</h3><p>Nutze die Speicherort-Auswahl der App in der Handy-App, um internen Speicher, eine microSD-Karte oder ein USB-Laufwerk zu wählen. Befolge die Erklärung der Auswahl dazu, was verschoben wird und welche Berechtigungen nötig sind.</p></li>
+<li id="step-4"><h3>Den Speicherort prüfen und Dateien hinzufügen</h3><p>Prüfe im Dashboard den Speicherort auf der Modulkarte. Öffne „Dateien“, um Medien an diesen Ort hochzuladen. Jellyfin und qBittorrent teilen sich den Ordner „Media“.</p></li>
+<li id="step-5"><h3>Die App verwalten</h3><p>Nutze den Schalter auf der Karte, um die App aus- oder einzuschalten. Wähle „Aktualisieren“, wenn Homedroid eine neuere App-Version bereitstellt. „Daten löschen“ und „Entfernen“ sind destruktiv; lies die Bestätigung, bevor du fortfährst.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">Jellyfin</th><td>200–450 MB</td><td><span class="cpu high">hoch</span></td><td>Gering, wenn deine Geräte Dateien unverändert abspielen. Beim Umwandeln von Video wird es in Software decodiert und kann jeden Kern auslasten.</td></tr><tr><th scope="row">qBittorrent</th><td>40–150 MB</td><td><span class="cpu medium">mittel</span></td><td>Wächst mit der Zahl der aktiven Torrents. Das Prüfen eines fertigen Downloads ist kurz stark ausgelastet.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>Das Dashboard zeigt den Speicherort der Mediathek an; diese Anleitung nutzt die Auswahl des Handys, um ihn zu ändern. Einstellungen und Datenbanken bleiben beim Verschieben der Medien auf Wechselspeicher in der Regel intern.</li><li>FAT32 kann keine Dateien über 4 GB aufnehmen. Unter Android 10 werden Ordner der App auf Wechselspeicher gelöscht, wenn Homedroid deinstalliert wird.</li><li>Verschwindet ein Laufwerk, warten die betroffenen Apps darauf. Schließe es wieder an, bevor du die App selbst untersuchst.</li></ul>
+<p><a href="https://github.com/sudiptacmd/homedroid/blob/main/README.md#usb-drives-and-sd-cards-as-a-nas">Lies die schriftliche Anleitung auf GitHub</a> für mehr Details.</p>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/media-automation/">Filme und Serien mit Radarr, Sonarr und Jellyseerr automatisieren</a></li>
+<li><a href="/de/guides/files/">Das Handy als NAS nutzen</a></li>
+<li><a href="/de/guides/alpine-packages/">Weitere Linux-Software mit apk installieren</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

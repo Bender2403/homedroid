@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So führst du ein lokales KI-Modell auf einem Android-Handy aus | Homedroid</title>
+<meta name="description" content="Führe ein lokales KI-Modell auf einem Android-Handy mit Homedroid aus. Installiere llama.cpp, lade ein GGUF-Modell herunter, chatte und verbinde einen API-Client. Mit Speicherschätzungen.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/ai/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/ai/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/ai/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/ai/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="So führst du ein lokales KI-Modell auf einem Android-Handy aus | Homedroid">
+<meta property="og:description" content="Führe ein lokales KI-Modell auf einem Android-Handy mit Homedroid aus. Installiere llama.cpp, lade ein GGUF-Modell herunter, chatte und verbinde einen API-Client. Mit Speicherschätzungen.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/ai/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="So führst du ein lokales KI-Modell auf einem Android-Handy aus | Homedroid">
+<meta name="twitter:description" content="Führe ein lokales KI-Modell auf einem Android-Handy mit Homedroid aus. Installiere llama.cpp, lade ein GGUF-Modell herunter, chatte und verbinde einen API-Client. Mit Speicherschätzungen.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So führst du ein lokales KI-Modell auf einem Android-Handy aus",
+  "description": "Führe mit der KI-Seite von Homedroid ein lokales KI-Modell auf einem Android-Handy aus. Lade ein GGUF-Modell herunter, wähle es unter „Model to run“ und chatte im Dashboard oder verbinde eine andere App mit der OpenAI-kompatiblen API.",
+  "url": "https://homedroid.seltiv.com/de/guides/ai/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/ai/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Die lokale Laufzeit installieren",
+      "text": "Aktiviere KI unter „Module“ und öffne „KI“. Wähle unter „Auf diesem Handy“ die Option „Installieren“, falls llama.cpp noch nicht installiert ist. Wenn die Seite meldet, dass lokale Modelle nicht unterstützt werden, kann dieser Build sie auf dem Handy nicht ausführen.",
+      "url": "https://homedroid.seltiv.com/de/guides/ai/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ein Modell herunterladen",
+      "text": "Wähle ein Modell aus dem Katalog und tippe auf „Herunterladen“. Beginne mit einem kleinen Modell, das aufs Handy passt. Du kannst auch eine GGUF-Download-URL angeben oder eine .gguf-Datei unter „KI-Modelle“ in „Dateien“ hochladen.",
+      "url": "https://homedroid.seltiv.com/de/guides/ai/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Festlegen, was läuft",
+      "text": "Wähle unter „Model to run“ die heruntergeladene Datei. Wähle Kontext und CPU-Threads, lass beim ersten Versuch vorsichtige Einstellungen und tippe auf „Speichern“. Warte auf „Bereit“.",
+      "url": "https://homedroid.seltiv.com/de/guides/ai/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Den lokalen Chat ausprobieren",
+      "text": "Wähle das Modell im Chat-Modell-Auswahlfeld unter „Auf diesem Handy“. Sende eine kurze Eingabe und beobachte Speicher und Temperatur des Handys, während es antwortet.",
+      "url": "https://homedroid.seltiv.com/de/guides/ai/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Eine andere App verbinden",
+      "text": "Scrolle zu „Use from other apps“. Kopiere die dort angezeigte API-Adresse und die Verbindungsdaten in einen OpenAI-kompatiblen Client. Nutze die von Homedroid angezeigte Modellkennung.",
+      "url": "https://homedroid.seltiv.com/de/guides/ai/#step-5"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/ai/#video",
+  "name": "Ein lokales KI-Modell auf dem Handy ausführen",
+  "description": "Lade ein Modell herunter, chatte damit und nutze die OpenAI-kompatible API aus deinen anderen Apps.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-ai.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-ai.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/ai/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Ein lokales KI-Modell auf dem Handy ausführen</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>So führst du ein lokales KI-Modell auf einem Android-Handy aus</h1>
+<p class="lead">Führe mit der KI-Seite von Homedroid ein lokales KI-Modell auf einem Android-Handy aus. Lade ein GGUF-Modell herunter, wähle es unter „Model to run“ und chatte im Dashboard oder verbinde eine andere App mit der OpenAI-kompatiblen API.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-ai.webp" width="1280" height="800" aria-label="Ein lokales KI-Modell auf dem Handy ausführen">
+<source src="/media/guide-ai.webm" type="video/webm">
+<p><a href="/media/guide-ai.webm">Lade das Einrichtungsvideo herunter</a> oder folge den schriftlichen Schritten unten.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Ein unterstütztes 64-Bit-Handy mit Android 10 oder neuer, freier Speicher für ein Modell und genug verfügbarer RAM. Ein Handy mit 6 GB oder mehr lässt neben anderen Diensten mehr Spielraum.</li><li>Ein laufender Homedroid-Server und Internet für die Downloads von Laufzeit und Modell. Für lokale Inferenz ist kein Cloud-Konto nötig.</li></ul>
+<h2>So führst du ein lokales KI-Modell auf einem Android-Handy aus: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>Die lokale Laufzeit installieren</h3><p>Aktiviere KI unter „Module“ und öffne „KI“. Wähle unter „Auf diesem Handy“ die Option „Installieren“, falls llama.cpp noch nicht installiert ist. Wenn die Seite meldet, dass lokale Modelle nicht unterstützt werden, kann dieser Build sie auf dem Handy nicht ausführen.</p></li>
+<li id="step-2"><h3>Ein Modell herunterladen</h3><p>Wähle ein Modell aus dem Katalog und tippe auf „Herunterladen“. Beginne mit einem kleinen Modell, das aufs Handy passt. Du kannst auch eine GGUF-Download-URL angeben oder eine .gguf-Datei unter „KI-Modelle“ in „Dateien“ hochladen.</p></li>
+<li id="step-3"><h3>Festlegen, was läuft</h3><p>Wähle unter „Model to run“ die heruntergeladene Datei. Wähle Kontext und CPU-Threads, lass beim ersten Versuch vorsichtige Einstellungen und tippe auf „Speichern“. Warte auf „Bereit“.</p></li>
+<li id="step-4"><h3>Den lokalen Chat ausprobieren</h3><p>Wähle das Modell im Chat-Modell-Auswahlfeld unter „Auf diesem Handy“. Sende eine kurze Eingabe und beobachte Speicher und Temperatur des Handys, während es antwortet.</p></li>
+<li id="step-5"><h3>Eine andere App verbinden</h3><p>Scrolle zu „Use from other apps“. Kopiere die dort angezeigte API-Adresse und die Verbindungsdaten in einen OpenAI-kompatiblen Client. Nutze die von Homedroid angezeigte Modellkennung.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">Lokale KI</th><td>Modellgröße + 0,3–1 GB</td><td><span class="cpu high">hoch</span></td><td>Jeder Kern, während es antwortet, dazwischen nichts. Ein 1,5B-Modell braucht insgesamt etwa 1,5 GB, ein 3B-Modell etwa 2,5 GB.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>Ein größerer Kontext braucht ebenfalls Speicher. Stürzt das Modell wiederholt ab, versuche ein kleineres Modell oder einen kleineren Kontext und sieh in die Protokolle.</li><li>Die aktuelle Seite bietet „Run on“ und „Benchmark“, um unterstützte CPU-/GPU-Pfade zu vergleichen. Die Verfügbarkeit der GPU hängt von Handy und Laufzeit ab; gehe nicht davon aus, dass sie schneller ist.</li><li>Cloud-Dienste sind optional und senden Nachrichten an ihren Anbieter. Prüfe die Fallback-Einstellung, wenn Anfragen lokal bleiben sollen, falls das Handy nicht antworten kann.</li></ul>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/mcp/">Claude, Cursor oder VS Code den Server verwalten lassen</a></li>
+<li><a href="/de/guides/apps/">Apps installieren und festlegen, wo ihre Daten liegen</a></li>
+<li><a href="/de/guides/alpine-packages/">Weitere Linux-Software mit apk installieren</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

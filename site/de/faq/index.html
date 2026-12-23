@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Häufige Fragen zu Homedroid: Anforderungen, Root und Datenschutz | Heimserver auf Android</title>
+<meta name="description" content="Häufige Fragen zu Homedroid: Anforderungen ab Android 8, Installation ohne Root, Jellyfin, Fernzugriff, Akkuschonung und Datenschutz.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/faq/">
+<link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/faq/">
+<link rel="alternate" hreflang="pt-BR" href="https://homedroid.seltiv.com/pt-br/faq/">
+<link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/faq/">
+<link rel="alternate" hreflang="ru" href="https://homedroid.seltiv.com/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/faq/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="Häufige Fragen zu Homedroid">
+<meta property="og:description" content="Anforderungen, Installation ohne Root, Web-Dashboard, Fernzugriff und Privatsphäre beim Homedroid-Heimserver auf Android.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/faq/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Häufige Fragen zu Homedroid: Anforderungen, Root und Datenschutz | Heimserver auf Android",
+  "inLanguage": "de",
+  "description": "Homedroid betreibt einen Heimserver auf Android 8 oder neuer ohne Root. Diese FAQ behandelt Anforderungen ans Handy, Fernzugriff, Akkuschonung, Jellyfin, Webcam-Unterstützung, MacroPads und Datenschutz.",
+  "url": "https://homedroid.seltiv.com/de/faq/",
+  "dateModified": "2026-12-01",
+  "isPartOf": {
+    "@id": "https://homedroid.seltiv.com/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Homedroid",
+      "item": "https://homedroid.seltiv.com/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Häufige Fragen zu Homedroid: Anforderungen, Root und Datenschutz | Heimserver auf Android",
+      "item": "https://homedroid.seltiv.com/de/faq/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {"@type":"Question","name":"Welche Android-Versionen werden unterstützt?","acceptedAnswer":{"@type":"Answer","text":"Du brauchst Android 8.0 oder neuer. Unter Android 7 und älter bricht die Installation der APK mit „Problem beim Parsen des Pakets“ (There was a problem parsing the package) ab: Das Handy ist dann zu alt, die Datei ist nicht beschädigt. Empfohlen wird ein 64-Bit-Handy: Immich, Home Assistant und lokale llama.cpp-Modelle brauchen 64 Bit, lokale Modelle außerdem Android 10 oder neuer. Lass Platz für die Apps und Dateien, die du installierst."}},
+    {"@type":"Question","name":"Brauche ich Root oder Termux?","acceptedAnswer":{"@type":"Answer","text":"Nein. Homedroid ist eine normale Android-App. Sie bringt die nötigen Werkzeuge mit und nutzt proot für Dienste, die Alpine Linux brauchen. Root, Termux und eine ausgetauschte Firmware sind nicht nötig. Root ist nur eine optionale Ergänzung: Homedroid verschafft sich nie selbst Root, liefert kein su mit und nutzt Root erst, wenn du auf einem von dir gerooteten Handy „Einstellungen → Root“ aktivierst."}},
+    {"@type":"Question","name":"Welche Dienste kann ich betreiben?","acceptedAnswer":{"@type":"Answer","text":"Der Katalog enthält Jellyfin, filex mit WebDAV auf Port 5212, n8n auf Port 5678, Node-RED auf Port 1880, Romm auf Port 8095, Fireshare auf Port 8010, den Sync-Server OpenTubeX Sync auf Port 8180, YTPTube (Web-Oberfläche für yt-dlp) auf Port 8480, den KI-Coding-Agenten opencode, BrightBean Studio auf Port 8020, Webhosting, Netzwerkwerkzeuge und Medienautomatisierung. Du installierst nur, was du auch nutzen willst."}},
+    {"@type":"Question","name":"Wie öffne ich das Web-Dashboard?","acceptedAnswer":{"@type":"Answer","text":"Starte den Server in der App und öffne im Browser die lokale Adresse, die auf dem Bildschirm steht. Das Dashboard läuft auf Port 8800 und ist aus demselben Netzwerk wie das Handy erreichbar."}},
+    {"@type":"Question","name":"Sendet Homedroid meine Daten?","acceptedAnswer":{"@type":"Answer","text":"Homedroid hat keine Konten, keine Analyse, kein Tracking und keine Telemetrie. Externe Dienste werden nur für Funktionen genutzt, die du eingerichtet hast, etwa das Laden von Apps oder Modellen, Tailscale oder dynamisches DNS."}},
+    {"@type":"Question","name":"Kann ich den Server auch außerhalb meines Zuhauses nutzen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Richte privaten Zugriff mit Tailscale ein oder veröffentliche Dienste über einen Cloudflare Tunnel. Du schaltest nur die Optionen ein, die du brauchst; für Tailscale musst du keine Ports am Router öffnen. Der direkte Zugriff auf das Dashboard im lokalen Netzwerk läuft per HTTP ohne Verschlüsselung, nutze ihn nur in einem vertrauenswürdigen Netzwerk."}},
+    {"@type":"Question","name":"Was machen die optionalen Root-Funktionen?","acceptedAnswer":{"@type":"Answer","text":"Wenn du bereits per Magisk, KernelSU oder APatch Root hast, bietet „Einstellungen → Root“ (oder „System → Root“ im Dashboard) Schalter, die alle standardmäßig aus sind: Android daran hindern, Module zu beenden, auf den Ports 80 und 53 antworten, WLAN-Repeater-Clients ohne Proxy routen, USB-Laufwerke mit ext4, f2fs, exFAT oder NTFS einbinden, den CPU-Governor festlegen, nach Zeitplan neu starten und das Laden für den Akku-Schutz steuern. Der experimentelle chroot-Modus führt Module als echter Root aus: Das ist schneller, aber ein gehacktes Modul bedeutet ein gehacktes Handy. Wenn du eine Funktion ausschaltest, werden ihre Änderungen zurückgenommen. Das Ergebnis hängt von Kernel und Root-Manager ab."}},
+    {"@type":"Question","name":"Warum warnt Google Play Protect vor Homedroid, und was kann ich tun?","acceptedAnswer":{"@type":"Answer","text":"Play Protect bewertet Apps nach Merkmalen, und Homedroid hat einige: Berechtigungen für Kamera, Mikrofon, Autostart, Vollbild und Installation in einer App, heruntergeladene Linux-Werkzeuge, Installation außerhalb von Google Play und eine kleine Nutzerzahl. Jede Berechtigung hat einen klaren Zweck, und Homedroid erklärt ihn, bevor Android danach fragt. Prüfe zuerst die APK: Vergleiche ihre sha256sum mit der Zeile in der Datei SHA256SUMS des Releases. Tippe dann auf „Weitere Details“ und „Trotzdem installieren“ oder pausiere die Play-Protect-Prüfung für die Dauer der Installation. Die vollständige Liste steht im Berechtigungsdokument auf GitHub."}},
+    {"@type":"Question","name":"Kann Homedroid Module sichern und wiederherstellen?","acceptedAnswer":{"@type":"Answer","text":"Ja. „Backups“ im Dashboard (oder „Einstellungen → Modul-Backups“) kopiert nach Zeitplan, täglich oder wöchentlich, Einstellungen und Daten ausgewählter Module in einen Ordner oder auf ein USB-Laufwerk und behält pro Modul die letzten 1 bis 50 Kopien. Ein Modul wird nur für die Dauer des Schreibens seines eigenen Archivs angehalten. Zum Wiederherstellen öffnest du die Backups des Moduls, tippst auf „Wiederherstellen“ und gibst seinen Namen ein; der aktuelle Stand wird vorher in einer Datei gesichert. Die Backups sind normale Dateien auf deinem Laufwerk, unverschlüsselt, und ein Laufwerk im selben Handy ersetzt keine externe Kopie."}},
+    {"@type":"Question","name":"Kann das Handy einen Port an ein anderes Gerät im Netzwerk weiterleiten?","acceptedAnswer":{"@type":"Answer","text":"Ja, ohne Root. Die „Portweiterleitung“ im Dashboard leitet einen TCP- oder UDP-Port des Handys an eine private Adresse weiter, zum Beispiel 192.168.2.2, die von außen über Tailscale oder einen Cloudflare Tunnel erreichbar ist. Es sind bis zu 32 Regeln möglich; die Zieladresse muss privat oder eine Tailscale-Adresse sein, Adressen des Handys selbst werden abgelehnt. Eine Regel kann auf allen Netzwerken, nur auf dem Handy selbst oder auf der Tailscale-Adresse lauschen."}},
+    {"@type":"Question","name":"Kann ich ZeroTier statt Tailscale verwenden?","acceptedAnswer":{"@type":"Answer","text":"Auf einem Android-Handy ohne Root nicht. Tailscale funktioniert, weil sein Daemon im Userspace läuft (--tun=userspace-networking): ohne Root, ohne den VPN-Platz des Handys und ohne TUN-Gerät. ZeroTier stellt das Netzwerk dem System als TUN/TAP-Schnittstelle bereit, und laut seiner eigenen Anleitung braucht es Root, wenn es sich dennoch mit Netzwerken verbindet. Android gibt ein TUN-Gerät nur an eine App, die über VpnService den VPN-Platz des Handys belegt; Homedroid tut das nicht. Alpine baut zerotier-one seit 3.17 außerdem nicht mehr, und Homedroid nutzt Alpine 3.25. Für privaten Zugriff nimmst du Tailscale, zum Veröffentlichen eines Dienstes einen Cloudflare Tunnel."}},
+    {"@type":"Question","name":"Wie viel Arbeitsspeicher brauchen die Dienste?","acceptedAnswer":{"@type":"Answer","text":"Der Verbrauch hängt vom Dienst und von der Last ab. Jellyfin braucht etwa 200 bis 450 MB; Immich kann 0,8 bis 1,5 GB belegen. Ein Handy mit 3 GB RAM reicht für schlanke Dienste; für Immich oder lokale KI sind 6 GB und mehr besser."}},
+    {"@type":"Question","name":"Ist Homedroid kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Homedroid und Homedroid Desktop sind freie Software unter der GPL-3.0. Dienste von Drittanbietern, Domains und Hardware können eigene Kosten haben."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid, Startseite"><img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/">Startseite</a>
+<a href="/de/#funktionen">Funktionen</a>
+<details class="nav-language">
+<summary aria-label="Sprache: Deutsch">DE</summary>
+<div class="nav-language-options"><a href="/faq/" lang="en">English</a><a href="/de/faq/" lang="de" aria-current="page">Deutsch</a><a href="/pt-br/faq/" lang="pt-BR">Português (Brasil)</a><a href="/ru/faq/" lang="ru">Русский</a></div>
+</details>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span></a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span>Häufige Fragen zu Homedroid</nav>
+<span class="eyebrow">HOMEDROID / 1.3.0</span>
+<h1>Häufige Fragen zu Homedroid.</h1>
+<p class="lead">Anforderungen, Installation, lokales Web-Dashboard, Fernzugriff und Privatsphäre bei einem Android-Heimserver.</p>
+<h2>Starte mit dem Handy, das du hast.</h2>
+<details><summary>Welche Android-Versionen werden unterstützt?</summary><p>Du brauchst Android 8.0 oder neuer. Unter Android 7 und älter bricht die Installation der APK mit „Problem beim Parsen des Pakets“ (There was a problem parsing the package) ab: Das Handy ist dann zu alt, die Datei ist nicht beschädigt. Empfohlen wird ein 64-Bit-Handy: Immich, Home Assistant und lokale llama.cpp-Modelle brauchen 64 Bit, lokale Modelle außerdem Android 10 oder neuer. Lass Platz für die Apps und Dateien, die du installierst.</p></details>
+<details><summary>Brauche ich Root oder Termux?</summary><p>Nein. Homedroid ist eine normale Android-App. Sie bringt die nötigen Werkzeuge mit und nutzt proot für Dienste, die Alpine Linux brauchen. Root, Termux und eine ausgetauschte Firmware sind nicht nötig. Root ist nur eine optionale Ergänzung: Homedroid verschafft sich nie selbst Root, liefert kein su mit und nutzt Root erst, wenn du auf einem von dir gerooteten Handy „Einstellungen → Root“ aktivierst.</p></details>
+<details><summary>Welche Dienste kann ich betreiben?</summary><p>Der Katalog enthält Jellyfin, filex mit WebDAV auf Port 5212, n8n auf Port 5678, Node-RED auf Port 1880, Romm auf Port 8095, Fireshare auf Port 8010, den Sync-Server OpenTubeX Sync auf Port 8180, YTPTube (Web-Oberfläche für yt-dlp) auf Port 8480, den KI-Coding-Agenten opencode, BrightBean Studio auf Port 8020, Webhosting, Netzwerkwerkzeuge und Medienautomatisierung. Du installierst nur, was du auch nutzen willst.</p></details>
+<details><summary>Wie öffne ich das Web-Dashboard?</summary><p>Starte den Server in der App und öffne im Browser die lokale Adresse, die auf dem Bildschirm steht. Das Dashboard läuft auf Port 8800 und ist aus demselben Netzwerk wie das Handy erreichbar.</p></details>
+<details><summary>Sendet Homedroid meine Daten?</summary><p>Homedroid hat keine Konten, keine Analyse, kein Tracking und keine Telemetrie. Externe Dienste werden nur für Funktionen genutzt, die du eingerichtet hast, etwa das Laden von Apps oder Modellen, Tailscale oder dynamisches DNS.</p></details>
+<details><summary>Kann ich den Server auch außerhalb meines Zuhauses nutzen?</summary><p>Ja. Richte privaten Zugriff mit Tailscale ein oder veröffentliche Dienste über einen Cloudflare Tunnel. Du schaltest nur die Optionen ein, die du brauchst; für Tailscale musst du keine Ports am Router öffnen. Der direkte Zugriff auf das Dashboard im lokalen Netzwerk läuft per HTTP ohne Verschlüsselung, nutze ihn nur in einem vertrauenswürdigen Netzwerk.</p></details>
+<details><summary>Was machen die optionalen Root-Funktionen?</summary><p>Wenn du bereits per Magisk, KernelSU oder APatch Root hast, bietet „Einstellungen → Root“ (oder „System → Root“ im Dashboard) Schalter, die alle standardmäßig aus sind: Android daran hindern, Module zu beenden, auf den Ports 80 und 53 antworten, WLAN-Repeater-Clients ohne Proxy routen, USB-Laufwerke mit ext4, f2fs, exFAT oder NTFS einbinden, den CPU-Governor festlegen, nach Zeitplan neu starten und das Laden für den Akku-Schutz steuern. Der experimentelle chroot-Modus führt Module als echter Root aus: Das ist schneller, aber ein gehacktes Modul bedeutet ein gehacktes Handy. Wenn du eine Funktion ausschaltest, werden ihre Änderungen zurückgenommen. Das Ergebnis hängt von Kernel und Root-Manager ab.</p></details>
+<details><summary>Warum warnt Google Play Protect vor Homedroid, und was kann ich tun?</summary><p>Play Protect bewertet Apps nach Merkmalen, und Homedroid hat einige: Berechtigungen für Kamera, Mikrofon, Autostart, Vollbild und Installation in einer App, heruntergeladene Linux-Werkzeuge, Installation außerhalb von Google Play und eine kleine Nutzerzahl. Jede Berechtigung hat einen klaren Zweck, und Homedroid erklärt ihn, bevor Android danach fragt. Prüfe zuerst die APK: Vergleiche ihre sha256sum mit der Zeile in der Datei SHA256SUMS des Releases. Tippe dann auf „Weitere Details“ und „Trotzdem installieren“ oder pausiere die Play-Protect-Prüfung für die Dauer der Installation. Die vollständige Liste steht im Berechtigungsdokument auf GitHub.</p></details>
+<details><summary>Kann Homedroid Module sichern und wiederherstellen?</summary><p>Ja. „Backups“ im Dashboard (oder „Einstellungen → Modul-Backups“) kopiert nach Zeitplan, täglich oder wöchentlich, Einstellungen und Daten ausgewählter Module in einen Ordner oder auf ein USB-Laufwerk und behält pro Modul die letzten 1 bis 50 Kopien. Ein Modul wird nur für die Dauer des Schreibens seines eigenen Archivs angehalten. Zum Wiederherstellen öffnest du die Backups des Moduls, tippst auf „Wiederherstellen“ und gibst seinen Namen ein; der aktuelle Stand wird vorher in einer Datei gesichert. Die Backups sind normale Dateien auf deinem Laufwerk, unverschlüsselt, und ein Laufwerk im selben Handy ersetzt keine externe Kopie.</p></details>
+<details><summary>Kann das Handy einen Port an ein anderes Gerät im Netzwerk weiterleiten?</summary><p>Ja, ohne Root. Die „Portweiterleitung“ im Dashboard leitet einen TCP- oder UDP-Port des Handys an eine private Adresse weiter, zum Beispiel 192.168.2.2, die von außen über Tailscale oder einen Cloudflare Tunnel erreichbar ist. Es sind bis zu 32 Regeln möglich; die Zieladresse muss privat oder eine Tailscale-Adresse sein, Adressen des Handys selbst werden abgelehnt. Eine Regel kann auf allen Netzwerken, nur auf dem Handy selbst oder auf der Tailscale-Adresse lauschen.</p></details>
+<details><summary>Kann ich ZeroTier statt Tailscale verwenden?</summary><p>Auf einem Android-Handy ohne Root nicht. Tailscale funktioniert, weil sein Daemon im Userspace läuft (<code>--tun=userspace-networking</code>): ohne Root, ohne den VPN-Platz des Handys und ohne TUN-Gerät. ZeroTier stellt das Netzwerk dem System als TUN/TAP-Schnittstelle bereit, und laut seiner eigenen Anleitung braucht es Root, wenn es sich dennoch mit Netzwerken verbindet. Android gibt ein TUN-Gerät nur an eine App, die über <code>VpnService</code> den VPN-Platz des Handys belegt; Homedroid tut das nicht. Alpine baut <code>zerotier-one</code> seit 3.17 außerdem nicht mehr, und Homedroid nutzt Alpine 3.25. Für privaten Zugriff nimmst du Tailscale, zum Veröffentlichen eines Dienstes einen Cloudflare Tunnel.</p></details>
+<details><summary>Wie viel Arbeitsspeicher brauchen die Dienste?</summary><p>Der Verbrauch hängt vom Dienst und von der Last ab. Jellyfin braucht etwa 200 bis 450 MB; Immich kann 0,8 bis 1,5 GB belegen. Ein Handy mit 3 GB RAM reicht für schlanke Dienste; für Immich oder lokale KI sind 6 GB und mehr besser.</p></details>
+<details><summary>Ist Homedroid kostenlos?</summary><p>Ja. Homedroid und Homedroid Desktop sind freie Software unter der GPL-3.0. Dienste von Drittanbietern, Domains und Hardware können eigene Kosten haben.</p></details>
+<h2>Standard-Ports</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th scope="col">Dienst</th><th scope="col">Port</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Web-Dashboard / MCP / IPCam</th><td>8800</td></tr>
+<tr><th scope="row">SSH / SFTP (einstellbar)</th><td>8022</td></tr>
+<tr><th scope="row">Caddy-Webhosting</th><td>8080</td></tr>
+<tr><th scope="row">Jellyfin</th><td>8096</td></tr>
+<tr><th scope="row">Audiobookshelf</th><td>13378</td></tr>
+<tr><th scope="row">Immich</th><td>2283</td></tr>
+<tr><th scope="row">qBittorrent</th><td>8081</td></tr>
+<tr><th scope="row">Prowlarr</th><td>9696</td></tr>
+<tr><th scope="row">Radarr / Sonarr</th><td>7878 / 8989</td></tr>
+<tr><th scope="row">Jellyseerr (Seerr)</th><td>5055</td></tr>
+<tr><th scope="row">Home Assistant</th><td>8123</td></tr>
+<tr><th scope="row">Eclipse Mosquitto (MQTT)</th><td>18830</td></tr>
+<tr><th scope="row">KI-API</th><td>8090</td></tr>
+<tr><th scope="row">AdGuard UI / DNS</th><td>3000 / 1053</td></tr>
+<tr><th scope="row">Syncthing UI / Sync</th><td>8384 / 22000</td></tr>
+<tr><th scope="row">Vaultwarden</th><td>8000</td></tr>
+<tr><th scope="row">Gegenseitiges TLS im Cluster</th><td>8801</td></tr>
+<tr><th scope="row">Lokale Steuerung von Homedroid Desktop / MJPEG</th><td>127.0.0.1:8891</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="article-cta"><h2>Du willst gleich loslegen?</h2><a class="button primary" href="/de/#download">Homedroid herunterladen</a><a href="/de/">Zurück zur Startseite</a><p class="fine">Weitere Sprachen und lokalisierte Seiten lassen sich über den Katalog ergänzen; Englisch bleibt in der Sprachauswahl oben verfügbar.</p></aside>
+</article>
+</main>
+<footer class="wrap"><div class="footer-top"><a class="brand" href="/de/"><img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a><p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.</p></div><nav aria-label="Fußzeilen-Navigation"><a href="/de/">Startseite</a><a href="/faq/" lang="en">English FAQ</a><a href="https://github.com/sudiptacmd/homedroid">Quellcode</a></nav><p class="fine">Deutsch · 1.3.0</p></footer>
+</body>
+</html>
