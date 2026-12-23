@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So nutzt du eine eigene Domain mit einem Android-Heimserver | Homedroid</title>
+<meta name="description" content="Nutze eine eigene Domain mit einem Android-Heimserver. Richte das Routing ein, verifiziere den Hostnamen, halte dynamisches DNS aktuell und prüfe die Firewall-Regeln von Homedroid.">
+<link rel="canonical" href="https://homedroid.seltiv.com/de/guides/domains/"><link rel="alternate" hreflang="en" href="https://homedroid.seltiv.com/guides/domains/"><link rel="alternate" hreflang="de" href="https://homedroid.seltiv.com/de/guides/domains/"><link rel="alternate" hreflang="x-default" href="https://homedroid.seltiv.com/guides/domains/">
+<meta name="theme-color" content="#0a100f">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Homedroid">
+<meta property="og:title" content="So nutzt du eine eigene Domain mit einem Android-Heimserver | Homedroid">
+<meta property="og:description" content="Nutze eine eigene Domain mit einem Android-Heimserver. Richte das Routing ein, verifiziere den Hostnamen, halte dynamisches DNS aktuell und prüfe die Firewall-Regeln von Homedroid.">
+<meta property="og:url" content="https://homedroid.seltiv.com/de/guides/domains/">
+<meta property="og:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Homedroid 1.3.0: ein altes Android-Handy als Heimserver mit Web-Dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="So nutzt du eine eigene Domain mit einem Android-Heimserver | Homedroid">
+<meta name="twitter:description" content="Nutze eine eigene Domain mit einem Android-Heimserver. Richte das Routing ein, verifiziere den Hostnamen, halte dynamisches DNS aktuell und prüfe die Firewall-Regeln von Homedroid.">
+<meta name="twitter:image" content="https://homedroid.seltiv.com/img/social-preview.png">
+<meta name="twitter:image:alt" content="Homedroid-Handy-App und Web-Dashboard">
+<link rel="icon" type="image/svg+xml" href="/img/homedroid-mark.svg">
+<link rel="icon" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer="">
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So nutzt du eine eigene Domain mit einem Android-Heimserver",
+  "description": "Richte deine eigene Domain auf eine Website auf deinem Android-Heimserver. Die Domains-Seite von Homedroid leitet Namen an Apps oder Deployments weiter und prüft, ob der Name das Handy erreicht; Dynamisches DNS und Firewall kümmern sich um Adress-Updates und Zugriffsregeln.",
+  "url": "https://homedroid.seltiv.com/de/guides/domains/",
+  "video": {
+    "@id": "https://homedroid.seltiv.com/guides/domains/#video"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Festlegen, wie der Name das Handy erreicht",
+      "text": "Aktiviere für Cloudflare Tunnel den Tunnel und füge deinen Hostnamen mit dem Dienst http://localhost:8080 hinzu. Setze für direkten Zugriff einen A-Eintrag auf deine öffentliche IP und leite Router-Port 80 an Handy-Port 8080 weiter.",
+      "url": "https://homedroid.seltiv.com/de/guides/domains/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Die Domain hinzufügen",
+      "text": "Öffne „Domains“ → „Domain hinzufügen“. Gib die vollständige Domain ein, etwa blog.example.com. Wähle unter „Besucher weiterleiten an“ das Deployment, die App, den Ordner oder den Port und wähle dann „Domain hinzufügen“.",
+      "url": "https://homedroid.seltiv.com/de/guides/domains/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Die Route verifizieren",
+      "text": "Wähle auf der Domain-Karte „Verifizieren“ und folge dem Verifizierungsdialog, dann „Jetzt prüfen“. Schlägt es fehl, prüfe DNS oder Tunnelroute und das gewählte Ziel, bevor du es erneut versuchst.",
+      "url": "https://homedroid.seltiv.com/de/guides/domains/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Eine wechselnde öffentliche IP aktuell halten",
+      "text": "Wenn du direktes DNS mit wechselnder Adresse nutzt, öffne „Dynamisches DNS“ und füge einen DuckDNS- oder Cloudflare-Eintrag hinzu. Gib die Domain oder den Eintrag und das Anbieter-Token ein. Prüfe das Ergebnis der Aktualisierung.",
+      "url": "https://homedroid.seltiv.com/de/guides/domains/#step-4"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Zugriffsregeln festlegen, falls nötig",
+      "text": "Füge in der Firewall Allow- oder Deny-Regeln für die vorgesehenen Adressen und den Geltungsbereich hinzu. Teste eine Adresse vor dem Speichern. Lass deine eigene Dashboard-Adresse erlaubt; die Seite markiert Regeln, die dich aussperren würden.",
+      "url": "https://homedroid.seltiv.com/de/guides/domains/#step-5"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://homedroid.seltiv.com/guides/domains/#video",
+  "name": "Eine eigene Domain verwenden",
+  "description": "Füge eine Domain hinzu und weise nach, dass sie dir gehört, halte dynamisches DNS aktuell und begrenze mit der Firewall, wer auf deine Seiten zugreifen kann.",
+  "thumbnailUrl": "https://homedroid.seltiv.com/media/guide-domains.webp",
+  "contentUrl": "https://homedroid.seltiv.com/media/guide-domains.webm",
+  "uploadDate": "2026-11-26T00:00:00+06:00",
+  "embedUrl": "https://homedroid.seltiv.com/de/guides/domains/#video"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="header">
+<div class="nav wrap">
+<a class="brand" href="/de/" aria-label="Homedroid Startseite">
+<img src="/img/homedroid-mark.svg" width="32" height="32" alt="">Homedroid
+</a>
+<nav aria-label="Hauptnavigation">
+<a href="/de/guides/">Anleitungen</a>
+<a href="/de/#funktionen">Funktionen</a>
+
+<a href="/de/desktop/">Desktop</a>
+<a href="/de/faq/">FAQ</a>
+<a class="nav-star" href="https://github.com/sudiptacmd/homedroid" aria-label="Homedroid auf GitHub mit einem Stern versehen"><svg aria-hidden="true" width="14" height="14" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .6l2.3 4.7 5.1.7-3.7 3.6.9 5.1L8 12.3l-4.6 2.4.9-5.1L.6 6l5.1-.7z"></path></svg><span class="star-label">Star</span><span class="star-count" data-stars="" hidden=""></span></a>
+<a class="nav-download" href="/de/#download">APK herunterladen <span aria-hidden="true">↗</span> </a>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="wrap article guide-article">
+<nav class="breadcrumb" aria-label="Brotkrumen"><a href="/de/">Homedroid</a><span>/</span><a href="/de/guides/">Anleitungen</a><span>/</span>Eine eigene Domain verwenden</nav>
+<span class="eyebrow">VIDEOANLEITUNG / DASHBOARD</span>
+<h1>So nutzt du eine eigene Domain mit einem Android-Heimserver</h1>
+<p class="lead">Richte deine eigene Domain auf eine Website auf deinem Android-Heimserver. Die Domains-Seite von Homedroid leitet Namen an Apps oder Deployments weiter und prüft, ob der Name das Handy erreicht; Dynamisches DNS und Firewall kümmern sich um Adress-Updates und Zugriffsregeln.</p>
+<figure class="guide-video" id="video">
+<video controls="" playsinline="" preload="none" poster="/media/guide-domains.webp" width="1280" height="800" aria-label="Eine eigene Domain verwenden">
+<source src="/media/guide-domains.webm" type="video/webm">
+<p><a href="/media/guide-domains.webm">Download the setup video</a>, or follow the written steps below.</p>
+</video>
+<figcaption>Dashboard-Einrichtung · stumme Bildschirmaufnahme · Demodaten. Die folgenden Schritte erklären die Aktionen.</figcaption>
+</figure>
+<h2>Bevor du anfängst</h2>
+<ul><li>Eine Domain, deren DNS du bearbeiten kannst, ein laufender Homedroid-Server und eine App, ein Deployment oder ein Ordner zum Ausliefern.</li><li>Webhosting unter „Module“ aktiviert. Nutze Cloudflare Tunnel für öffentliches HTTPS ohne Portweiterleitung, oder richte direktes DNS und Router-Weiterleitung ein.</li></ul>
+<h2>So nutzt du eine eigene Domain mit einem Android-Heimserver: Schritt für Schritt</h2>
+<ol class="guide-steps">
+<li id="step-1"><h3>Festlegen, wie der Name das Handy erreicht</h3><p>Aktiviere für Cloudflare Tunnel den Tunnel und füge deinen Hostnamen mit dem Dienst http://localhost:8080 hinzu. Setze für direkten Zugriff einen A-Eintrag auf deine öffentliche IP und leite Router-Port 80 an Handy-Port 8080 weiter.</p></li>
+<li id="step-2"><h3>Die Domain hinzufügen</h3><p>Öffne „Domains“ → „Domain hinzufügen“. Gib die vollständige Domain ein, etwa blog.example.com. Wähle unter „Besucher weiterleiten an“ das Deployment, die App, den Ordner oder den Port und wähle dann „Domain hinzufügen“.</p></li>
+<li id="step-3"><h3>Die Route verifizieren</h3><p>Wähle auf der Domain-Karte „Verifizieren“ und folge dem Verifizierungsdialog, dann „Jetzt prüfen“. Schlägt es fehl, prüfe DNS oder Tunnelroute und das gewählte Ziel, bevor du es erneut versuchst.</p></li>
+<li id="step-4"><h3>Eine wechselnde öffentliche IP aktuell halten</h3><p>Wenn du direktes DNS mit wechselnder Adresse nutzt, öffne „Dynamisches DNS“ und füge einen DuckDNS- oder Cloudflare-Eintrag hinzu. Gib die Domain oder den Eintrag und das Anbieter-Token ein. Prüfe das Ergebnis der Aktualisierung.</p></li>
+<li id="step-5"><h3>Zugriffsregeln festlegen, falls nötig</h3><p>Füge in der Firewall Allow- oder Deny-Regeln für die vorgesehenen Adressen und den Geltungsbereich hinzu. Teste eine Adresse vor dem Speichern. Lass deine eigene Dashboard-Adresse erlaubt; die Seite markiert Regeln, die dich aussperren würden.</p></li>
+</ol>
+<h2>Typischer Speicher- und CPU-Bedarf</h2>
+<p>Das sind die Schätzwerte, die Homedroid aus seinen Moduldaten anzeigt. Der Speicher ist der residente Prozessspeicher; die CPU beschreibt die Nutzung unter Last. Der tatsächliche Verbrauch hängt von Handy und Last ab.</p>
+<div class="table-scroll"><table class="needs"><caption>Typische Laufzeitressourcen, nicht Download- oder Datenträgergrößen</caption><thead><tr><th scope="col">Modul</th><th scope="col">Speicher</th><th scope="col">CPU</th><th scope="col">Was ihn beeinflusst</th></tr></thead><tbody><tr><th scope="row">Webhosting</th><td>40–60 MB</td><td><span class="cpu low">niedrig</span></td><td>Wächst mit dem Datenverkehr deiner Seiten.</td></tr><tr><th scope="row">Cloudflare Tunnel</th><td>30–60 MB</td><td><span class="cpu low">niedrig</span></td><td>Wächst mit dem Datenverkehr, den er trägt.</td></tr></tbody></table></div>
+<h2>Gut zu wissen und Fehlerbehebung</h2>
+<ul><li>Direkte Weiterleitung auf Port 8080 erreicht das Handy über HTTP. Nutze einen Tunnel oder einen separaten TLS-Endpunkt für HTTPS.</li><li>Dynamisches DNS beseitigt weder CGNAT noch öffnet es einen gesperrten Port. Ein Tunnel ist die Alternative, wenn eingehende Verbindungen dein Zuhause nicht erreichen können.</li><li>Firewall-Regeln gelten für das Dashboard und die Caddy-Websites, nicht für den gesamten Android-Verkehr. Ein auf dem Handy laufender Tunnel ist immer erlaubt, nutze also Cloudflare Access, um Besucher einzuschränken, die über diesen Tunnel kommen. „Verifizieren“ prüft, ob die Domain das Handy erreicht.</li></ul>
+<aside class="article-cta"><h2>Verwandte Anleitungen</h2><ul><li><a href="/de/guides/deploy/">Eine Website oder App von GitHub deployen</a></li>
+<li><a href="/de/guides/remote-access/">Von überall auf deinen Server zugreifen</a></li>
+<li><a href="/de/guides/mail/">Deinen eigenen Mailserver betreiben</a></li></ul><a href="/de/guides/">Alle Videoanleitungen</a></aside>
+</article>
+</main>
+<footer class="wrap">
+<div class="footer-top">
+<a class="brand" href="/de/">
+<img src="/img/homedroid-mark.svg" width="28" height="28" alt="">Homedroid</a>
+<p>Entwickelt von <a href="https://github.com/sudiptacmd">Sudipta Goswami</a>.<br>Für das Handy, das noch etwas zu tun hat.</p>
+</div>
+<nav aria-label="Fußzeile">
+<a href="/de/guides/">Anleitungen</a>
+<a href="https://github.com/sudiptacmd/homedroid">Quellcode auf GitHub</a>
+<a href="https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0">Versionshinweise zu 1.3.0</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/LICENSE">GPL-3.0-Lizenz</a>
+<a href="https://github.com/sudiptacmd/homedroid/blob/main/THIRD_PARTY.md">Danksagungen an Drittanbieter</a>
+<a href="/de/dock/">Dock-Modus</a>
+<a href="/de/mail/">Mailserver</a>
+<a href="/de/macropads/">MacroPads</a>
+<a href="/de/compare/">Handy oder Raspberry Pi</a>
+<a href="/llms.txt">llms.txt</a>
+</nav>
+<p class="fine">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time> · 1.3.0 · Handy-Aufnahmen stammen aus einem Emulator; Dashboard-Aufnahmen verwenden Demodaten.</p>
+</footer>
+</body>
+</html>

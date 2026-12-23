@@ -116,8 +116,9 @@ const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const mentions = from => new RegExp(`(?<![\\d.])${escape(from)}(?![\\d])`, 'g');
 
 /** The text of [file] with [from] moved to [to] and dates set to [date] (YYYY-MM-DD). */
+const MONTHS_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 export function rewrite(file, text, from, to, date) {
-  const [y, mo, d] = date.split('-').map(Number), human = `${d} ${MONTHS[mo - 1]} ${y}`;
+  const [y, mo, d] = date.split('-').map(Number), human = /[\\/]de[\\/]/.test(String(file)) ? `${d}. ${MONTHS_DE[mo - 1]} ${y}` : `${d} ${MONTHS[mo - 1]} ${y}`;
   const base = path.basename(file);
   const keep = [];
   // Protect hand-written history so the global replace below can't touch it.
