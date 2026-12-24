@@ -8,7 +8,7 @@ Handy speichert nur einen Hash des Tokens. Damit kann die CI ohne das Dashboard-
 
 | Endpunkt | Authentifizierung | Aktion |
 |----------|------|------|
-| `POST /hooks/deploy/<id>` | `Authorization: Bearer <token>` | Deployt neu: zieht bei einem Git-Deployment den Branch, entpackt bei einem hochgeladenen das letzte Archiv erneut |
+| `POST /hooks/deploy/<id>` | `Authorization: Bearer <token>` | Startet ein erneutes Deployment: Bei einem Git-Deployment wird der Branch abgerufen, bei einem Upload-Deployment das zuletzt hochgeladene Archiv erneut entpackt |
 | `POST /hooks/deploy/<id>/artifact` | `Authorization: Bearer <token>` | Lädt ein `.zip`, `.tar.gz` oder `.tar` (bis 512 MB) als Body hoch und deployt es (nur hochgeladene Deployments) |
 | `POST /hooks/github/<id>` | `X-Hub-Signature-256` | GitHub-Push-Webhook: deployt Pushes auf den Branch des Deployments, ignoriert andere Branches und Tags |
 
