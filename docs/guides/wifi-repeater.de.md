@@ -44,7 +44,7 @@ ob Clients auch andere Geräte in deinem Heimnetz erreichen dürfen (standardmä
 1. Tritt dem auf der Seite genannten WLAN-Netzwerk mit der Passphrase bei oder scanne den QR-Code (der
    Code enthält `WIFI:T:WPA;S:<name>;P:<passphrase>;;`).
 2. Stelle den Proxy des Geräts ein. Die Adresse des Handys in seinem Netzwerk ist normalerweise `192.168.49.1`;
-   die Seite zeigt die tatsächliche.
+   die Seite zeigt die tatsächliche Adresse.
 
 | | |
 |---|---|
@@ -53,7 +53,7 @@ ob Clients auch andere Geräte in deinem Heimnetz erreichen dürfen (standardmä
 | Automatische Konfiguration (PAC) | `http://192.168.49.1:8283/proxy.pac` |
 
 **Android**: WLAN-Einstellungen → das Netzwerk → Erweitert → Proxy → Manuell oder Proxy-Autokonfiguration
-mit der PAC-Adresse. Wenn Android warnt, dass das Netzwerk kein Internet hat, wähle, verbunden zu bleiben.
+mit der PAC-Adresse. Wenn Android warnt, dass das Netzwerk kein Internet hat, wähle „Verbunden bleiben“.
 
 **iPhone und iPad**: Einstellungen → WLAN → (i) neben dem Netzwerk → Proxy konfigurieren → Manuell
 (Server und Port, Authentifizierung aus) oder Automatisch (die PAC-Adresse).
