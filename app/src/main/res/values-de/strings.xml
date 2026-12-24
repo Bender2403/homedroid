@@ -79,7 +79,7 @@
     <string name="home_files_body">Durchsuchen und hochladen</string>
     <string name="home_ai">KI &amp; Routinen</string>
     <string name="home_ai_body">Modelle, Chat, Zusammenfassungen</string>
-    <string name="home_deploys">Deployments</string>
+    <string name="home_deploys">Bereitstellungen</string>
     <string name="home_deploys_body">Projekte aus Git hosten</string>
     <string name="home_phones">Deine Handys</string>
     <string name="home_phones_body">Cluster koppeln und verwalten</string>
