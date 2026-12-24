@@ -2,7 +2,7 @@
 
 **Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/mcp/)
 
-Homedroid hat einen eingebauten [Model-Context-Protocol](https://modelcontextprotocol.io)-Server, sodass
+Homedroid hat einen eingebauten [Model Context Protocol](https://modelcontextprotocol.io)-Server, sodass
 Assistenten wie Claude, Cursor und VS Code das Handy prüfen und, wenn du es erlaubst,
 verwalten können: Status, Dienste und ihre Logs, Module, Deployments, Dateien, das Netzwerk und
 Wake on LAN.
