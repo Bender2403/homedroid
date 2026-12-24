@@ -339,7 +339,7 @@ alternativ folgt **System** der Sprache des Handys. Englisch ist der Quellkatalo
 Die Hauptoberfläche des Web-Dashboards und mehrere Funktionsbereiche folgen der Browsersprache in Englisch, Deutsch,
 Brasilianisch-Portugiesisch, Arabisch und Russisch. Die Fortschrittsanzeige unterstützt zusätzlich Spanisch und
 Traditionelles Chinesisch (Taiwan). Die eigenständige Direct-Share-Seite unterstützt Englisch, Brasilianisch-Portugiesisch,
-Arabisch und Russisch. Große Teile des Dashboards, die App-Bibliothek, Widget-Inhalte und die In-App-Hilfe bleiben auf Englisch.
+Arabisch und Russisch. Große Teile des Dashboards und der App-Bibliothek, Widget-Inhalte und die In-App-Hilfe bleiben auf Englisch.
 Die Website hat englische, brasilianisch-portugiesische und russische Routen; die
 [README auf Traditionellem Chinesisch](README.zh-TW.md) beschreibt die ausgelieferte Übersetzung der Handy-App und ihre
 aktuellen Grenzen. Startseite, FAQ und Community-Galerie der Website gibt es über die Sprachauswahl auf Englisch,
