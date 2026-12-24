@@ -1,7 +1,7 @@
 # Berechtigungen
 
-Jede Berechtigung, die Homedroid in `app/src/main/AndroidManifest.xml` deklariert, warum sie da ist, welche
-Funktion sie nutzt, wann Android danach gefragt wird und wie du sie vermeiden kannst, sie zu erteilen. Homedroid hat keine
+Hier findest du jede Berechtigung, die Homedroid in `app/src/main/AndroidManifest.xml` deklariert, sowie Informationen dazu, warum sie benötigt wird, welche
+Funktion sie nutzt, wann Android danach fragt und wie du vermeiden kannst, sie zu erteilen. Homedroid hat keine
 Analyse und keine Telemetrie. Nichts unten sendet Daten an die Autoren von Homedroid; wo Daten das
 Handy verlassen, gehen sie dorthin, wohin du sie konfiguriert hast (dein eigenes Netzwerk, deine eigene Domain, dein eigenes Tailscale).
 
@@ -11,7 +11,7 @@ dass du sie ausschalten kannst). Tippe auf **Weiter**, um zu Androids Anfrage zu
 Die Erklärungen stehen in den `disclosure_*`-Strings (`DisclosureCore.kt`, `MobileUi.disclose`). Sie werden
 nur angezeigt, solange die Berechtigung noch nicht erteilt ist.
 
-„Installationszeit“-Berechtigungen werden bei der Installation automatisch erteilt und haben keine Abfrage.
+Berechtigungen, die bei der Installation automatisch erteilt werden, erfordern keine Abfrage.
 
 ## Sensible Berechtigungen (mit Abfrage, zuerst mit Erklärung)
 
@@ -19,7 +19,7 @@ nur angezeigt, solange die Berechtigung noch nicht erteilt ist.
 | --- | --- | --- | --- | --- |
 | `CAMERA` | Video aufnehmen. | IP-Kamera (Kamera-Schalter auf dem Startbildschirm), Desktop-Webcam (MacroPad-Bildschirm). | Beim ersten Scharfschalten der IP-Kamera oder Aktivieren der Desktop-Webcam. | Nutze diese Funktionen nicht. Alles andere funktioniert ohne sie. |
 | `RECORD_AUDIO` | Ton für den IP-Kamera-Stream und Bewegungsclips aufnehmen. | IP-Kamera. | Zusammen mit `CAMERA` beim Scharfschalten der IP-Kamera. | Nutze die IP-Kamera nicht. Lehne sie ab, und die Kamerafunktion bleibt aus. |
-| `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE` | Android 14+ verlangt diese Typen für einen Dienst, der Kamera oder Mikrofon im Hintergrund nutzt. | IP-Kamera- und Desktop-Webcam-Dienste. | Installationszeit; keine Abfrage. Wird erst nach Erteilen von `CAMERA` / `RECORD_AUDIO` genutzt. | Nicht nötig, außer du nutzt diese Funktionen. |
+| `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE` | Android 14+ verlangt diese Typen für einen Dienst, der Kamera oder Mikrofon im Hintergrund nutzt. | IP-Kamera- und Desktop-Webcam-Dienste. | Wird bei der Installation automatisch erteilt; keine Abfrage. Wird erst nach Erteilen von `CAMERA` / `RECORD_AUDIO` genutzt. | Nicht nötig, außer du nutzt diese Funktionen. |
 | `NEARBY_WIFI_DEVICES` (Android 13+), `ACCESS_FINE_LOCATION` und `ACCESS_COARSE_LOCATION` (nur Android 12 und älter, `maxSdkVersion=32`) | Das Erstellen einer Wi-Fi-Direct-Gruppe ist von Android hinter diesen Berechtigungen versperrt. `NEARBY_WIFI_DEVICES` ist als `neverForLocation` deklariert: Homedroid leitet deinen Standort nicht ab. | WLAN-Repeater (Einstellungen). | Beim ersten Einschalten des Repeaters. | Lass den Repeater aus. |
 | `MANAGE_EXTERNAL_STORAGE` (Android 11+), `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` (beide `maxSdkVersion=29`: Android 11 und neuer nutzen nur Zugriff auf alle Dateien) | Moduldaten und Medienbibliotheken auf einem USB-Laufwerk, einer SD-Karte oder einem freigegebenen Ordner halten. | Den Speicher eines Moduls auf ein anderes Volume verschieben; Einstellungen, Speicher. | Wenn du ein Volume wählst, das sie braucht, oder Einstellungen, Speicher öffnest. | Behalte alles im eigenen Speicher der App; der Standardort des Moduls braucht keinen Zugriff. |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Verhindert, dass Android den Server schlafen legt, während der Bildschirm aus ist. | Immer laufender Server. | Wenn du auf dem Startbildschirm oder in Einstellungen, Hintergrund die Akkusparer-Warnung antippst. | Lass die Akkuoptimierung an; Server können dann pausieren, wenn das Handy schläft. |
@@ -31,15 +31,15 @@ nur angezeigt, solange die Berechtigung noch nicht erteilt ist.
 | Berechtigung | Warum | Funktion | Hinweise |
 | --- | --- | --- | --- |
 | `INTERNET` | Server, Dashboard, Downloads von Modulen, die Update-Prüfung bei GitHub. | Alles. | Keine Telemetrie. Update-Prüfungen senden keine Geräte- oder Nutzerkennungen. |
-| `UPDATE_PACKAGES_WITHOUT_USER_ACTION` (Android 12+) | Lässt Android ein Homedroid-Update ohne Bestätigungsabfrage installieren. | Einstellungen, Updates, „App-Updates ohne Nachfrage installieren“ (und das optionale tägliche automatische Update). | Installationszeit, keine Abfrage, und sie bewirkt nichts, solange du diese Einstellung nicht einschaltest (standardmäßig aus); Homedroid setzt dann nur bei eigenen Updates `setRequireUserAction(USER_ACTION_NOT_REQUIRED)`. Android wendet sie nur an, wenn Homedroid die zu ersetzende Version installiert hat (Installer of Record) und das Update vom selben Signierer stammt; sonst fragt es weiterhin, und das Dashboard sagt „Update am Handy bestätigen“. Homedroid installiert nie ein Downgrade, ein mit anderem Schlüssel signiertes APK oder eines, das die `SHA256SUMS` des Releases nicht besteht, und das tägliche automatische Update lehnt auch ein Release ohne `SHA256SUMS` ab. | Lass „App-Updates ohne Nachfrage installieren“ aus (Standard) oder installiere das APK selbst. |
-| `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE` | Die Adressen des Handys anzeigen, auf Netzwerkänderungen reagieren, den WLAN-Repeater betreiben. | Dashboard, WLAN-Repeater, Cluster. | Installationszeit. |
-| `CHANGE_WIFI_MULTICAST_STATE` | mDNS-Erkennung anderer Homedroid-Handys und Direct Share. | Cluster, Direct Share. | Installationszeit. |
-| `WAKE_LOCK` | Die CPU anlassen, solange Server laufen. | Immer laufender Server. | Installationszeit. |
+| `UPDATE_PACKAGES_WITHOUT_USER_ACTION` (Android 12+) | Lässt Android ein Homedroid-Update ohne Bestätigungsabfrage installieren. | Einstellungen, Updates, „App-Updates ohne Nachfrage installieren“ (und das optionale tägliche automatische Update). | Wird bei der Installation automatisch erteilt und nicht abgefragt. Sie bewirkt nichts, solange du diese Einstellung nicht einschaltest (standardmäßig aus); Homedroid setzt dann nur bei eigenen Updates `setRequireUserAction(USER_ACTION_NOT_REQUIRED)`. Android wendet sie nur an, wenn Homedroid die zu ersetzende Version installiert hat (Installer of Record) und das Update vom selben Signierer stammt; sonst fragt es weiterhin, und das Dashboard sagt „Update am Handy bestätigen“. Homedroid installiert nie ein Downgrade, ein mit anderem Schlüssel signiertes APK oder eines, das die `SHA256SUMS` des Releases nicht besteht, und das tägliche automatische Update lehnt auch ein Release ohne `SHA256SUMS` ab. | Lass „App-Updates ohne Nachfrage installieren“ aus (Standard) oder installiere das APK selbst. |
+| `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE` | Die Adressen des Handys anzeigen, auf Netzwerkänderungen reagieren, den WLAN-Repeater betreiben. | Dashboard, WLAN-Repeater, Cluster. | Wird bei der Installation automatisch erteilt. |
+| `CHANGE_WIFI_MULTICAST_STATE` | mDNS-Erkennung anderer Homedroid-Handys und Direct Share. | Cluster, Direct Share. | Wird bei der Installation automatisch erteilt. |
+| `WAKE_LOCK` | Die CPU anlassen, solange Server laufen. | Immer laufender Server. | Wird bei der Installation automatisch erteilt. |
 | `USE_BIOMETRIC`, `USE_FINGERPRINT` (Android 9 und älter) | Optionale Entsperrung per Fingerabdruck oder Gesicht für die App-Sperre. | App-Sperre. | Wird nur genutzt, wenn du die Sperre einschaltest. |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Den Server als Vordergrunddienst mit Benachrichtigung betreiben. | Immer laufender Server. | Installationszeit. |
-| `RECEIVE_BOOT_COMPLETED` | Den Server nach dem Booten des Handys starten. | „Beim Start starten“. | Installationszeit; sie startet den Server nur, wenn du es aktiviert gelassen hast, und startet nichts anderes. Der Receiver ist nicht exportiert und ignoriert jede Aktion außer Boot abgeschlossen und dem Ersetzen des eigenen Pakets. |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Den Server als Vordergrunddienst mit Benachrichtigung betreiben. | Immer laufender Server. | Wird bei der Installation automatisch erteilt. |
+| `RECEIVE_BOOT_COMPLETED` | Den Server nach dem Booten des Handys starten. | „Beim Start starten“. | Wird bei der Installation automatisch erteilt; sie startet den Server nur, wenn du es aktiviert gelassen hast, und startet nichts anderes. Der Receiver ist nicht exportiert und ignoriert jede Aktion außer Boot abgeschlossen und dem Ersetzen des eigenen Pakets. |
 | `POST_NOTIFICATIONS` | Die Statusbenachrichtigung und Warnungen des Servers anzeigen. | Immer laufender Server. | Wird ab Android 13+ abgefragt. Kein Erklärungsbildschirm: Sie zeigt nur Homedroids eigenen Status. |
-| `TRANSMIT_IR` | Infrarotcodes über den IR-Blaster des Handys senden. | Modul IR-Blaster. | Installationszeit; hat auf Handys ohne IR-Blaster keine Wirkung. |
+| `TRANSMIT_IR` | Infrarotcodes über den IR-Blaster des Handys senden. | Modul IR-Blaster. | Wird bei der Installation automatisch erteilt; hat auf Handys ohne IR-Blaster keine Wirkung. |
 
 ## Audit-Notizen (2.0)
 
