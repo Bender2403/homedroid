@@ -1,6 +1,6 @@
 # Dein eigener Mailserver
 
-**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/mail/)
+**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/guides/mail/)
 
 Homedroid kann [Stalwart](https://stalw.art) betreiben, einen Mailserver mit SMTP (Senden und
 Empfangen zwischen Servern), IMAP und JMAP (für deine Mail-Apps) und einer Web-Verwaltung. Installiere ihn
