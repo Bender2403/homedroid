@@ -57,7 +57,7 @@ seine URL ersetzt und die Taste ausdrücklich aktivierst.
   das Raster von 2×2 bis 6×8 (Zeilen × Spalten). Ein kleineres Raster kann vorhandene
   Tasten nicht verstecken: Verschiebe oder entferne zuerst Tasten außerhalb der vorgeschlagenen Grenzen. Behalte mindestens eine
   Seite. Entferne Navigationslinks auf eine Seite, bevor du sie löschst.
-- Das optionale **Umschalt-Aussehen** ändert Beschriftung, Symbol und Farbe nach erfolgreichen
+- Das optionale **Status-Design** ändert Beschriftung, Symbol und Farbe nach erfolgreichen
   Betätigungen. Das ist ein lokaler visueller Zustand, keine Messung des Stummschalt- oder
   Wiedergabezustands des Computers. Er wird zurückgesetzt, wenn das Deck geschlossen wird, und beim Drehen beibehalten.
 
@@ -94,7 +94,7 @@ eigene Authorization-Header sind nicht Teil des Aktionsformats dieser Version.
 
 Tippe auf das Palettensymbol in der Deck-Kopfzeile (oder nutze den Abschnitt **Look** des Dashboards), um das Deck
 neu zu gestalten. Der Geltungsbereich kann das ganze Deck, ein Profil oder eine Seite sein; der speziellere
-Bereich überschreibt den allgemeineren Option für Option. Änderungen werden hinter dem Sheet live in der Vorschau gezeigt
+Bereich überschreibt einzelne Einstellungen des allgemeineren Bereichs. Änderungen werden hinter dem Sheet live in der Vorschau gezeigt
 und gelten, wenn du **Look speichern** antippst.
 
 - **Themes**: Studio, Neon, Minimal, Paper, OLED, Sunset und Ocean gelten mit einem Tipp;
