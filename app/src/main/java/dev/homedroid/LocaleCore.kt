@@ -5,7 +5,7 @@ import java.util.Locale
 /**
  * The language preference, kept free of Android so it can be unit tested.
  *
- * "system" follows the phone (any Portuguese phone gets Brazilian Portuguese until a
+ * "system" follows the phone (German phones use German; any Portuguese phone gets Brazilian Portuguese until a
  * pt-PT catalogue exists, Arabic phones get Arabic, Spanish phones of any region get Spanish,
  * and Traditional Chinese phones get zh-TW); the other values pin the app language. [tag] returns the
  * BCP-47 tag to apply, or null when the phone's own locale should be used.
