@@ -35,7 +35,7 @@ Wähle also die Route, die zu deiner Situation passt:
 
 Das Senden über ein Relay ist für die meisten die zuverlässigste Wahl. Transaktions-Mail-
 Dienste (Amazon SES, Mailgun, Brevo, Postmark und andere) geben dir einen SMTP-Server, einen Benutzer-
-namen und ein Passwort, meist mit einem kostenlosen Kontingent, das für private Mail reichlich ist.
+namen und ein Passwort, meist mit einem kostenlosen Kontingent, das für den privaten E-Mail-Verkehr mehr als ausreicht.
 
 Du brauchst außerdem einen **Domainnamen**, dessen DNS du bearbeiten kannst. Eine Mailadresse lautet `du@deine-domain`.
 
@@ -67,7 +67,7 @@ den Login der Web-Verwaltung: Benutzer `admin@deine-domain` und ein vom Server e
 Bewahre es auf; es steht auch auf der Karte des Mail-Moduls und in `/var/lib/stalwart/admin-password`
 in Alpine.
 
-Die Web-Verwaltung liegt unter `http://<phone-ip>:8825/admin`. Das ist einfaches HTTP: Nutze es aus deinem
+Die Web-Verwaltung liegt unter `http://<phone-ip>:8825/admin`. Die Verbindung verwendet unverschlüsseltes HTTP: Nutze sie aus deinem
 Heimnetz oder über Tailscale und **leite Port 8825 nicht ins Internet weiter**.
 
 ## 3. Ports im Router weiterleiten (Direkt- und Relay-Route)
