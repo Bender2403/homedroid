@@ -18,7 +18,7 @@
 **[Website](https://homedroid.seltiv.com/) · [Videoanleitungen](https://homedroid.seltiv.com/de/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop-Begleiter](#homedroid-desktop) · [Feedback senden](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
 Das Handy in deiner Schublade hat immer noch eine CPU, eine Kamera, WLAN und Speicher. Es kann mehr,
-als nur schlecht den Akku zu halten. **Homedroid verwandelt ein altes Android-Handy in einen selbst gehosteten Home-Server**:
+als nur gerade so eine Akkuladung zu halten. **Homedroid verwandelt ein altes Android-Handy in einen selbst gehosteten Home-Server**:
 Jellyfin, ein NAS für USB-Laufwerke und microSD-Karten, Foto-Backup, Web-Apps, lokale KI und Hausautomation.
 Du installierst eine APK, startest den Server und öffnest das Web-Dashboard. **Ohne Root und ohne Termux.**
 
@@ -149,7 +149,7 @@ ist größer. Apps und KI-Modelle werden separat heruntergeladen.
 | Die meisten Handys, 64-Bit-ARM | [homedroid-1.3.0-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-1.3.0-arm64-v8a.apk) |
 | Ältere 32-Bit-ARM-Handys | [homedroid-1.3.0-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-1.3.0-armeabi-v7a.apk) |
 | x86_64-Emulatoren / kompatible Chromebooks | [homedroid-1.3.0-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-1.3.0-x86_64.apk) |
-| Unsicher; größerer Download | [homedroid-1.3.0-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-1.3.0-universal.apk) |
+| Unbekannt; größerer Download | [homedroid-1.3.0-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.3.0/homedroid-1.3.0-universal.apk) |
 
 Öffne die APK auf dem Handy und erlaube die Installation über deinen Browser oder Dateimanager, oder nutze:
 
@@ -896,7 +896,7 @@ Homedroid fragt nur nach den Berechtigungen, die seine Funktionen brauchen, und 
 (Kamera, Mikrofon, Speicher, Akku, Vollbild, WLAN-Geräte in der Nähe und Installieren von Updates), bevor die eigene Abfrage von Android erscheint.
 Du kannst **Nicht jetzt** sagen und alles andere weiter nutzen. Siehe [docs/permissions.de.md](docs/permissions.de.md)
 für jede Berechtigung, was sie nutzt und wie du vermeidest, sie zu erteilen. Wenn Google Play Protect vor einem
-per Sideload installierten Build warnt, siehe [docs/guides/play-protect.de.md](docs/guides/play-protect.md): Tippe auf **Weitere Details** und dann auf **Trotzdem installieren**,
+per Sideload installierten Build warnt, siehe [docs/guides/play-protect.de.md](docs/guides/play-protect.de.md): Tippe auf **Weitere Details** und dann auf **Trotzdem installieren**,
 nachdem du die `sha256sum` der APK gegen die `SHA256SUMS` des Releases geprüft hast. `UPDATE_PACKAGES_WITHOUT_USER_ACTION` ist für das
 oben beschriebene optionale stille Update deklariert und bewirkt nichts, solange du diese Einstellung nicht einschaltest.
 
@@ -968,7 +968,7 @@ Anfrage ohne Kennung). Es schaltet die Nutzungsberichte von Radarr, Sonarr, Prow
 
 SSH akzeptiert nur öffentliche Schlüssel. Das Dashboard hat ein generiertes Passwort und ablaufende
 HttpOnly-/SameSite-Sitzungen. Dieses Passwort öffnet auch das Web-Terminal, behandle es also wie einen
-SSH-Schlüssel. Authentifizierungsversuche sind ratenbegrenzt; das Ändern des Passworts widerruft Sitzungen.
+SSH-Schlüssel. Die Anzahl der Authentifizierungsversuche ist begrenzt; das Ändern des Passworts widerruft Sitzungen.
 
 Die PIN-/Biometrie-App-Sperre schützt die Handy-Oberfläche, und der Android Keystore verschlüsselt gespeicherte Geheimnisse.
 MCP hat ein eigenes Token und ein Aufruf-Audit-Log. Die Befehlsausführung von Desktop erfordert eine lokale Zustimmung.
@@ -983,7 +983,7 @@ und ändere nach der Anmeldung das Erstpasswort in den Einstellungen der App. Be
 erhalten.
 
 Siehe das [Sicherheits-Review zu 0.8.5](docs/SECURITY-REVIEW-0.8.5.md),
-das [Sicherheits-Review zu 0.9.0](docs/SECURITY-REVIEW-0.9.0.md) und die [Desktop-Sicherheitshinweise](desktop/README.md#security-notes).
+das [Sicherheits-Review zu 0.9.0](docs/SECURITY-REVIEW-0.9.0.md) und die [Desktop-Sicherheitshinweise](desktop/README.de.md#sicherheitshinweise).
 
 ## Bauen
 
