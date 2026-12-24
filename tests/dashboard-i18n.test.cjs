@@ -77,14 +77,21 @@ test('secondary dashboard catalogues resolve German browser locales', () => {
   assert.equal(vm.runInNewContext(connection, {navigator: {language: 'de-DE'}}), 'de');
   assert.equal(vm.runInNewContext(connection, {navigator: {language: 'de_AT'}}), 'de');
   assert.equal(vm.runInNewContext(progress, {navigator: {language: 'de-DE'}}), 'de');
-  for (const name of ['directLinkCopy', 'jobProgressCopy', 'localizedModules', 'APP_LOGIN_COPY', 'moduleConnectionCopy', 'setupNoticeCopy', 'ALPINE_MIGRATION_COPY', 'minecraftServerCopy', 'tailscaleServeCopy', 'moduleSearchCopy', 'batteryGuardCopy', 'rootCopy', 'irCopy', 'diagnosticsCopy', 'logStorageCopy', 'viewerCopy', 'passwordToggleCopy']) {
+  for (const name of ['directLinkCopy', 'jobProgressCopy', 'APP_LOGIN_COPY', 'moduleConnectionCopy', 'setupNoticeCopy', 'ALPINE_MIGRATION_COPY', 'minecraftServerCopy', 'tailscaleServeCopy', 'moduleSearchCopy', 'batteryGuardCopy', 'rootCopy', 'irCopy', 'diagnosticsCopy', 'logStorageCopy', 'viewerCopy', 'passwordToggleCopy']) {
     const start = script.indexOf('const ' + name + ' = {');
     assert.notEqual(start, -1, name + ' is missing');
     const end = script.indexOf('\n};', start);
     assert.match(script.slice(start, end), /^\s*de\s*:/m, name + ' has no German catalogue');
   }
+  const modulesStart = script.indexOf('const localizedModules = {');
+  const modulesEnd = script.indexOf('\n};', modulesStart);
+  assert.equal((script.slice(modulesStart, modulesEnd).match(/^\s{4}de\s*:/gm) || []).length, 13, 'all localized module cards have German copy');
+  for (const token of ["ROOT_UI['keep-alive'] = {", 'ROOT_UI.ports = {', "ROOT_UI['repeater-routing'] = {", "ROOT_UI['disks'] = {", 'ROOT_UI.cpu = {', 'ROOT_UI.reboot = {', "ROOT_UI['chroot'] = {"]) {
+    const start = script.indexOf(token), copy = script.indexOf('copy: {', start), body = script.indexOf('\n  body', copy);
+    assert.match(script.slice(copy, body), /^\s{4}de\s*:/m, token + ' has no German copy');
+  }
 });
-test('Arabic switches the page to right to left, others stay left to right', () => {
+test('Arabic switches to right to left; other locales stay left to right', () => {
   const ar = load('ar'), ru = load('ru'), de = load('de'), en = load('en');
   assert.equal(ar.documentElement.dir, 'rtl'); assert.equal(ar.documentElement.lang, 'ar');
   assert.equal(ru.documentElement.dir, 'ltr'); assert.equal(ru.documentElement.lang, 'ru');
