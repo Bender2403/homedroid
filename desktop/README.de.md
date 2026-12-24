@@ -9,7 +9,7 @@ deinen Computer mit deinem Homedroid-Handy verbindet:
 - **MacroPads**: Tasten auf dem Handy lösen Hotkeys und Medientasten aus, tippen Text, öffnen Dateien und
   URLs, starten Programme und (wenn du es erlaubst) führen Befehle auf dem Computer aus.
 
-Der Computer verbindet sich immer **mit dem Handy** (einfaches HTTP auf dem Dashboard-Port 8800), daher ist am Computer keine
+Der Computer verbindet sich immer **mit dem Handy** (unverschlüsseltes HTTP über den Dashboard-Port 8800). Daher ist am Computer keine
 Firewall-Abfrage nötig. Nutze Tailscale, wenn du es von unterwegs brauchst. Das Übertragungs-
 format steht in [`docs/desktop-protocol.md`](../docs/desktop-protocol.md).
 
@@ -25,20 +25,20 @@ tar xf homedroid-desktop-*-linux-x86_64.tar.gz
 ```
 
 Ohne Argumente startet es die lokale Steuerseite unter <http://127.0.0.1:8891> (und öffnet sie in
-deinem Browser), auf der du koppeln, die Webcam starten, Kamera/Größe/FPS wählen, Befehle erlauben,
+deinem Browser), auf der du den Computer koppeln, die Webcam starten, Kamera, Auflösung und Bildrate wählen, Befehle erlauben,
 eine Live-Vorschau sehen und die letzten MacroPads-Aktionen einsehen kannst.
 
 ## Koppeln
 
-Öffne am Handy **Desktop** und tippe auf **Computer koppeln**; es zeigt einen 6-stelligen Code, der fünf
+Öffne am Handy **Desktop** und tippe auf **Computer koppeln**; es zeigt einen sechsstelligen Code, der fünf
 Minuten gültig ist. Nutze dann entweder die Seite oben oder:
 
 ```sh
-homedroid-desktop pair 192.168.1.20 123456      # port 8800 is the default
+homedroid-desktop pair 192.168.1.20 123456      # Standardport: 8800
 homedroid-desktop run                           # MacroPads
 homedroid-desktop webcam --camera back --size 1280x720 --fps 30 --quality 80 [--mirror]
-homedroid-desktop status                        # connection, fps, latency, virtual camera
-homedroid-desktop unpair                        # forget the pairing on this computer
+homedroid-desktop status                        # Verbindung, Bildrate, Latenz, virtuelle Kamera
+homedroid-desktop unpair                        # Kopplung auf diesem Computer löschen
 ```
 
 `webcam` und `run --webcam` starten auch MacroPads und die lokale Seite. `--no-browser` verhindert, dass die Seite
@@ -63,8 +63,8 @@ sudo modprobe v4l2loopback exclusive_caps=1 card_label="Homedroid Camera"
 Um es bei jedem Start zu laden: `echo v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf`
 und `echo 'options v4l2loopback exclusive_caps=1 card_label="Homedroid Camera"' | sudo tee
 /etc/modprobe.d/v4l2loopback.conf`. Das erste gefundene Loopback-Gerät wird genutzt (`--device
-/dev/videoN` wählt eines aus). Frames werden auf dem Computer aus JPEG dekodiert und als YUYV geschrieben; wenn
-Frames schneller ankommen, als sie verbraucht werden, wird nur der neueste behalten (keine Warteschlange). Ohne das
+/dev/videoN` wählt eines aus). Die Einzelbilder werden auf dem Computer aus JPEG dekodiert und als YUYV geschrieben. Kommen Bilder schneller an,
+als sie verarbeitet werden, bleibt nur das neueste erhalten (keine Warteschlange). Ohne das
 Modul funktionieren Vorschau und `/stream` weiterhin, und `status` sagt, wie man es behebt.
 
 ## MacroPads-Eingabe-Backends
@@ -77,27 +77,27 @@ Modul funktionieren Vorschau und `/stream` weiterhin, und `status` sagt, wie man
   sudo modprobe uinput
   echo 'KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660"' | sudo tee /etc/udev/rules.d/70-homedroid-input.rules
   sudo udevadm control --reload-rules && sudo udevadm trigger
-  sudo usermod -aG input $USER      # then log out and in
+  sudo usermod -aG input $USER      # danach ab- und wieder anmelden
   ```
 
-  uinput tippt ASCII direkt; andere Zeichen nutzen die GTK/IBus-Hex-Eingabe `Strg+Umschalt+U`.
-  `mouse` `move` ist hier relativ (ein virtuelles Gerät kennt den Bildschirm nicht).
+  uinput gibt ASCII-Zeichen direkt ein; andere Zeichen werden über die GTK/IBus-Hexadezimaleingabe `Strg+Umschalt+U` eingegeben.
+  `mouse` `move` arbeitet hier mit relativen Bewegungen (ein virtuelles Gerät kennt die Bildschirmposition nicht).
 - **Windows**: `SendInput` (Unicode-Text mit `KEYEVENTF_UNICODE`, `VK_MEDIA_*`/`VK_VOLUME_*`).
-  Es kann nicht in Fenster mit erhöhten Rechten tippen, es sei denn, Homedroid Desktop läuft ebenfalls mit erhöhten Rechten.
+  In Fenstern mit erhöhten Rechten kann es keine Eingaben vornehmen, sofern Homedroid Desktop nicht ebenfalls mit erhöhten Rechten läuft.
 - **macOS**: CoreGraphics-Ereignisse (erteile *Bedienungshilfen* in den Systemeinstellungen, und erneut nach dem
   Ersetzen der Binärdatei). Medien- und Lautstärketasten drücken die Hardware-Medientasten, sodass alles, was
-  gerade läuft, reagiert. Pads werden mit PC-Kürzeln geschrieben und auf dem Mac übersetzt: Strg+… wird zu
+  gerade läuft, reagiert. Die MacroPad-Tasten werden mit PC-Tastenkombinationen belegt und auf dem Mac übersetzt: Strg+… wird zu
   Cmd+… (Strg+Tab bleibt, Strg+←/→/Rücktaste werden zu Option+…), Meta+L sperrt (Strg+Cmd+Q),
-  Meta allein öffnet Spotlight, Druck ist Cmd+Umschalt+3, Alt+F4 ist Cmd+Q, Alt+Tab ist Cmd+Tab.
-  Tastenkombinationen, die bereits Meta (Cmd) nutzen, werden wie geschrieben gesendet. Eine einzelne Zeichentaste wird getippt, daher
-  funktioniert sie auf jedem Layout, auch mit den Tottasten von US International.
+  Meta allein öffnet Spotlight, Druck entspricht Cmd+Umschalt+3, Alt+F4 ist Cmd+Q, Alt+Tab ist Cmd+Tab.
+  Tastenkombinationen, die bereits Meta (Cmd) nutzen, werden wie geschrieben gesendet. Einzelne Zeichen werden als Tasteneingabe gesendet. Daher funktioniert das mit jedem Tastaturlayout,
+  auch mit den Tottasten von US International.
 
-`mouse` `move` nimmt unter X11, Windows und macOS absolute Bildschirmpixel.
+`mouse` `move` verwendet unter X11, Windows und macOS absolute Bildschirmkoordinaten in Pixeln.
 
-## Windows-Kamera (Windows 11, Beta)
+## Virtuelle Kamera unter Windows 11 (Beta)
 
 `homedroid-desktop.exe` und `homedroid_vcam.dll` (eine COM-Media-Source für
-`MFCreateVirtualCamera`) liegen im Windows-Zip. Lege sie in einen Ordner und führe **einmal in einer
+`MFCreateVirtualCamera`) liegen im Windows-Zip. Lege beide Dateien in denselben Ordner und führe den Befehl **einmal in einer
 Eingabeaufforderung mit Administratorrechten** aus:
 
 ```bat
@@ -106,11 +106,10 @@ homedroid-desktop.exe webcam
 ```
 
 „Homedroid Camera (Windows Virtual Camera)“ erscheint dann für Windows-Apps, solange die Webcam läuft,
-mit 1280x720 und 30 fps (skaliert und mit Letterbox). Sie bietet zuerst NV12 und Bottom-up-RGB32; Apps,
-die DirectShow nutzen (wie OBS), sehen über die Windows-Brücke auch YUY2. Windows lädt die Kamera
-in seinen Frame-Server-Dienst, daher teilt der Begleiter Frames über einen Speicherabschnitt, den nur
-dein Konto und dieser Dienst lesen können. Getestet unter Windows 11 mit WinRT-, Media-Foundation- und
-DirectShow-Clients; noch nicht in Teams oder Zoom selbst ausprobiert, bitte melde Probleme.
+mit 1280x720 und 30 fps (skaliert und mit schwarzen Balken aufgefüllt). Sie bietet zuerst NV12 und Bottom-up-RGB32; Apps,
+die DirectShow nutzen (wie OBS), sehen über die Windows-Brücke auch YUY2. Windows lädt die Kamera in seinen Frame-Server-Dienst. Daher teilt der Begleiter die Bilddaten über einen gemeinsam
+genutzten Speicherbereich, auf den nur dein Benutzerkonto und dieser Dienst zugreifen können. Getestet unter Windows 11 mit WinRT-, Media-Foundation- und DirectShow-Anwendungen. Teams und Zoom selbst
+wurden noch nicht getestet; melde bitte auftretende Probleme.
 **Windows 10** hat keine Virtual-Camera-API: Nutze die Stream-URL in OBS und starte OBS' eigene
 *virtuelle Kamera*.
 
@@ -127,22 +126,22 @@ Starte die Webcam und füge dann eine **Medienquelle** (*Lokale Datei* abwählen
 
 ## Sicherheitshinweise
 
-- Die lokale Seite und `/stream` binden **nur an 127.0.0.1**. Zustandsändernde Anfragen brauchen ein zufälliges
-  Token pro Lauf (in die Seite eingebettet) und einen passenden `Origin`; die Seite hat eine strikte CSP, und
+- Die lokale Seite und `/stream` sind **ausschließlich an 127.0.0.1 gebunden**. Anfragen, die den Zustand verändern,
+  benötigen ein zufälliges Token pro Lauf (in die Seite eingebettet) und einen passenden `Origin`-Header. Die Seite hat eine strikte CSP, und
   der Host-Header wird geprüft.
-- Das Handy-Token wird mit 0600 gespeichert, und auf dem Handy wird nur ein SHA-256-Hash behalten.
-- Der Datenverkehr zum Handy ist einfaches HTTP, wie beim Dashboard. Koppeln und betreiben in einem vertrauenswürdigen Netzwerk oder
-  über Tailscale.
-- `command`-Aktionen werden abgelehnt, solange **Befehle erlauben** nicht lokal aktiviert ist; das Handy kann das nicht
-  ändern. `launch` und `open` führen nur aus, was das gekoppelte Handy verlangt, also koppele nur dein Handy.
-- Alles vom Handy wird vor der Nutzung validiert (Tastennamen, Längen, Größen, Verschachtelung, Verzögerungen);
-  fehlerhafte Eingaben führen zu einer fehlgeschlagenen Bestätigung, nie zu einem Panic.
+- Das Handy-Token wird mit Dateiberechtigung 0600 gespeichert; auf dem Handy selbst liegt nur der SHA-256-Hash.
+- Die Verbindung zum Handy verwendet unverschlüsseltes HTTP, genau wie das Dashboard. Kopple und nutze den Desktop-Begleiter
+  daher nur in einem vertrauenswürdigen Netzwerk oder über Tailscale.
+- Aktionen vom Typ `command` werden abgelehnt, solange **Befehle erlauben** lokal nicht aktiviert ist; das Handy kann diese Einstellung nicht
+  ändern. `launch` und `open` führen nur Aktionen aus, die das gekoppelte Handy anfordert. Kopple daher nur dein eigenes Handy.
+- Alle vom Handy empfangenen Daten werden vor der Verwendung geprüft (Tastennamen, Längen, Größen, Verschachtelung und Verzögerungen).
+  Fehlerhafte Eingaben führen zu einer negativen Bestätigung, niemals zu einem Panic.
 
 ## Aus dem Quellcode bauen
 
 ```sh
 cd desktop
-cargo build --release              # needs a C linker for the host target, e.g. gcc
+cargo build --release              # benötigt einen C-Linker für das Host-Ziel, z. B. gcc
 ```
 
 Auf einem Rechner ohne C-Compiler (statische Linux-Binärdatei):
@@ -155,10 +154,10 @@ RUSTFLAGS="-C linker=rust-lld -C link-self-contained=yes" \
 
 Windows: `cargo build --release --workspace` (MSVC) erzeugt `homedroid-desktop.exe` und
 `homedroid_vcam.dll`. Tests: `cargo test` (Parser, Tastennamen, JPEG zu YUYV, Konfiguration, Aktions-
-validierung). `tests/mock_phone.py` ist ein Fake-Handy für manuelle Ende-zu-Ende-Läufe:
+validierung). `tests/mock_phone.py` simuliert ein Handy für manuelle Ende-zu-Ende-Tests:
 
 ```sh
-python3 tests/mock_phone.py &                         # pairing code 123456 on 127.0.0.1:18800
+python3 tests/mock_phone.py &                         # Kopplungscode 123456 auf 127.0.0.1:18800
 homedroid-desktop pair 127.0.0.1:18800 123456
 homedroid-desktop webcam --no-browser --dry-run
 ```
