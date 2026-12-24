@@ -11358,6 +11358,7 @@ ROOT_UI['keep-alive'] = {
     'pt-BR': {title: 'Sem root', hint: 'Um telefone sem root obtém o mesmo efeito executando estes comandos uma vez, de um computador com adb.', copy: 'Copiar comandos', copied: 'Comandos copiados'},
     ar: {title: 'بدون root', hint: 'يمكن للهاتف غير المروّت الحصول على التأثير نفسه بتشغيل هذه الأوامر مرة واحدة من حاسوب عبر adb.', copy: 'نسخ الأوامر', copied: 'تم نسخ الأوامر'},
     ru: {title: 'Без root', hint: 'Телефон без root получит тот же эффект, если один раз выполнить эти команды с компьютера через adb.', copy: 'Копировать команды', copied: 'Команды скопированы'},
+    de: {title: 'Ohne Root', hint: 'Ein Handy ohne Root erhält denselben Effekt, wenn diese Befehle einmalig von einem Computer mit adb ausgeführt werden.', copy: 'Befehle kopieren', copied: 'Befehle kopiert'},
   },
   body(f, c) {
     const st = f.status || {}, text = rtKaCommands(st.package || 'dev.homedroid', st.phantom !== false).join('\n');
@@ -11391,6 +11392,10 @@ ROOT_UI.ports = {
       save: 'Сохранить', active: 'Сейчас действует', none: 'Сейчас ни один порт не перенаправлен.', map: 'Порт {from} ведёт на {to} ({proto})',
       web_off: 'Порт 80 не перенаправлен: веб-сервер выключен.', no_https: 'Порт 443 не перенаправлен: у Homedroid нет HTTPS-слушателя.', dns_off: 'Порт 53 не перенаправлен: AdGuard Home не установлен или выключен.',
       note: 'Перенаправляются только устройства вашей сети; серверы Homedroid продолжают работать без root на своих портах.'},
+    de: {http: 'Port 80 (Webserver)', https: 'Port 443 (HTTPS)', dns: 'Port 53 (DNS, AdGuard Home)', noHttps: 'Homedroid hat noch keinen HTTPS-Listener; deshalb kann Port 443 nicht zugeordnet werden.',
+      save: 'Speichern', active: 'Jetzt aktiv', none: 'Momentan ist kein Port zugeordnet.', map: 'Port {from} wird auf {to} ({proto}) geleitet.',
+      web_off: 'Port 80 ist nicht zugeordnet: Der Webserver ist ausgeschaltet.', no_https: 'Port 443 ist nicht zugeordnet: Homedroid hat keinen HTTPS-Listener.', dns_off: 'Port 53 ist nicht zugeordnet: AdGuard Home ist nicht installiert oder ausgeschaltet.',
+      note: 'Nur Geräte im eigenen Netzwerk werden umgeleitet. Die Homedroid-Server laufen auch ohne Root auf ihren eigenen Ports.'},
   },
   body(f, c) {
     const s = f.settings || {}, st = f.status || {}, on = {http: s.http ?? true, https: s.https ?? false, dns: s.dns ?? false};
@@ -11428,6 +11433,9 @@ ROOT_UI['repeater-routing'] = {
     ru: {waiting: 'Ожидание повторителя: маршрутизация начнётся, как только заработает сеть Wi-Fi.', routing: 'Маршрутизация {group} → {upstream}.', dns: 'DNS направляется на {dns}.',
       no_upstream: 'У телефона нет сети для маршрутизации. Подключите его к Wi-Fi.', proxy: 'Устройствам больше не нужны настройки прокси: достаточно подключиться к сети Wi-Fi.',
       lan: 'Устройства домашней сети остаются недоступными, если в настройках повторителя не включён доступ к домашней сети.'},
+    de: {waiting: 'Warte auf den Repeater: Das Routing beginnt, sobald das WLAN-Netzwerk verfügbar ist.', routing: 'Leite {group} → {upstream}.', dns: 'DNS wird an {dns} geleitet.',
+      no_upstream: 'Das Handy hat keine Netzwerkverbindung, über die es Daten weiterleiten kann. Verbinde es mit einem WLAN.', proxy: 'Geräte können die Proxy-Einstellungen entfernen und sich einfach mit dem WLAN verbinden.',
+      lan: 'Geräte in deinem Heimnetzwerk bleiben unerreichbar, solange in den Repeater-Einstellungen nicht „Zugriff auf das Heimnetzwerk erlauben“ aktiviert ist.'},
   },
   body(f, c) {
     if (!f.enabled) return '';
@@ -11505,6 +11513,18 @@ ROOT_UI['disks'] = {
       ejectTitle: 'Извлечь этот диск?', ejectText: 'Модули, которые его используют, потеряют свои файлы, пока он не будет смонтирован снова. Данные сначала записываются на диск.', ejectConfirm: 'Извлечь',
       toastScanned: 'Поиск завершён', toastEjected: 'Диск извлечён', toastOwned: 'Папка доступна для записи Homedroid',
     },
+    de: {
+      scan: 'Nach Laufwerken suchen', scanned: 'Gesucht um {time}', neverScanned: 'Schließe das Laufwerk an und tippe auf „Nach Laufwerken suchen“.', none: 'Keine USB-Laufwerke gefunden. Aufgelistet werden nur USB-Massenspeicher, niemals der interne Speicher des Handys.',
+      info: 'Eingebundene Laufwerke erscheinen als Speichervolumes mit Namen wie „USB disk …“: Verschiebe den Speicher eines Moduls über dessen Einstellungen dorthin. Beim Stoppen von Homedroid werden die Laufwerke ausgehängt und beim nächsten Start wieder eingebunden.',
+      needOn: 'Aktiviere diese Funktion, um Laufwerke einzubinden.', unnamed: 'Laufwerk ohne Namen', unknownFs: 'unbekanntes Dateisystem', mount: 'Einbinden', write: 'Schreibzugriff erlauben', eject: 'Auswerfen', own: 'Für Homedroid beschreibbar machen', forget: 'Vergessen',
+      stFree: 'Nicht eingebunden', stOurs: 'Von Homedroid eingebunden', stRo: 'Schreibgeschützt eingebunden', stAndroid: 'Von Android eingebunden', stOther: 'Anderswo eingebunden', absent: 'Nicht verbunden',
+      nAndroid: 'Android hat dieses Laufwerk bereits eingebunden. Homedroid lässt es deshalb unverändert.', nOther: 'Ein anderer Prozess hat dieses Laufwerk eingebunden. Homedroid lässt es deshalb unverändert.', nUnsupported: 'Dieses Dateisystem oder Laufwerk kann von Homedroid nicht eingebunden werden.',
+      nFailed: 'Einbinden fehlgeschlagen:', nRo: 'Schreibgeschützt eingebunden: Der Kernel dieses Handys kann nicht auf dieses Dateisystem schreiben.',
+      hOwn: 'Die Dateien auf diesem Laufwerk gehören anderen Benutzern, deshalb können Module noch nicht darauf schreiben. „Für Homedroid beschreibbar machen“ erstellt einen Homedroid-Ordner auf dem Laufwerk und gibt ihn für die App frei.',
+      ownTitle: 'Homedroid-Ordner beschreibbar machen?', ownText: 'Dadurch wird im Stammverzeichnis des Laufwerks ein Ordner „Homedroid“ erstellt und dessen Eigentümer auf die Homedroid-App geändert. Der übrige Inhalt des Laufwerks bleibt unverändert.', ownConfirm: 'Beschreibbar machen',
+      ejectTitle: 'Dieses Laufwerk auswerfen?', ejectText: 'Module, die es verwenden, verlieren den Zugriff auf ihre Dateien, bis es erneut eingebunden wird. Daten werden vorher auf das Laufwerk geschrieben.', ejectConfirm: 'Auswerfen',
+      toastScanned: 'Suche abgeschlossen', toastEjected: 'Laufwerk ausgeworfen', toastOwned: 'Ordner ist für Homedroid beschreibbar',
+    },
   },
   body(feature, c, root) {
     const st = feature.status || {}, ready = root.state === 'granted', on = !!feature.enabled, usable = on && ready;
@@ -11574,6 +11594,8 @@ ROOT_UI.cpu = {
       only: 'يوفّر هذا الهاتف «{name}» فقط، لذا لا يوجد ما يمكن اختياره.', inUse: 'قيد الاستخدام الآن', none: 'لم يتم العثور على أي سياسة لتردد المعالج.'},
     ru: {label: 'Регулятор (governor)', def: 'Оставить регулятор телефона', scan: 'Сканировать', save: 'Сохранить', scanned: 'Сканирование завершено', noScan: 'Просканируйте телефон, чтобы увидеть, какие регуляторы он предлагает.',
       only: 'Этот телефон предлагает только «{name}», поэтому выбирать не из чего.', inUse: 'Сейчас используется', none: 'Политики частоты процессора не найдены.'},
+    de: {label: 'Governor', def: 'Telefonstandard beibehalten', scan: 'Scannen', save: 'Speichern', scanned: 'Scan abgeschlossen', noScan: 'Scanne das Handy, um die verfügbaren Governor zu sehen.',
+      only: 'Dieses Handy bietet nur „{name}“ an; es gibt daher nichts auszuwählen.', inUse: 'Aktuell verwendet', none: 'Keine CPU-Frequenzrichtlinien gefunden.'},
   },
   body(f, c) {
     const st = f.status || {}, list = st.governors || [], chosen = f.settings?.governor || '';
@@ -11610,6 +11632,9 @@ ROOT_UI.reboot = {
     ru: {next: 'Следующая перезагрузка: {when}', off: 'Пока функция выключена, перезагрузка не запланирована.', plan: 'В выбранные дни в {time}, только если телефон работает не менее {hours} ч.',
       warn: 'Homedroid не запускается сам после перезагрузки, поэтому модули останутся выключенными, пока вы не откроете приложение. Сначала включите «Запуск при включении» в настройках приложения.',
       change: 'Изменить расписание', title: 'Перезагрузка по расписанию', time: 'Время', days: 'Дни', minUptime: 'Перезагружать, только если телефон работает не менее (часов)', errDays: 'Выберите хотя бы один день.'},
+    de: {next: 'Nächster Neustart: {when}', off: 'Solange diese Funktion ausgeschaltet ist, ist kein Neustart geplant.', plan: 'An jedem ausgewählten Tag um {time}, aber nur, wenn das Handy seit mindestens {hours} Stunden eingeschaltet ist.',
+      warn: 'Homedroid startet nach einem Neustart nicht selbstständig. Deine Module bleiben deshalb ausgeschaltet, bis du die App öffnest. Aktiviere zuerst „Beim Systemstart starten“ in den App-Einstellungen.',
+      change: 'Zeitplan ändern', title: 'Geplanter Neustart', time: 'Uhrzeit', days: 'Tage', minUptime: 'Neustart erst, nachdem das Handy so viele Stunden eingeschaltet war', errDays: 'Wähle mindestens einen Tag aus.'},
   },
   body(f, c) {
     const st = f.status || {}, when = st.nextRun ? rtWhen(st.nextRun) : '';
@@ -11706,6 +11731,20 @@ ROOT_UI['chroot'] = {
       noAlpine: 'Сначала установите модуль: chroot использует его систему Alpine.',
       linksOk: 'Файлы, созданные proot как жёсткие ссылки, разрешаются внутри chroot.',
       owner: 'Файлы, созданные модулями в chroot, принадлежат root. При выключении они возвращаются Homedroid, и proot снова может их использовать.',
+    },
+    de: {
+      riskTitle: 'Experimentell und mit Sicherheitsabwägungen verbunden.',
+      risk: 'In einem chroot laufen Module als echter Root-Benutzer (UID 0) statt in der Sandbox von proot. Sie erhalten dadurch vollen Zugriff auf Dateien und Hardware des Handys. Ein fehlerhaftes oder kompromittiertes Modul kann alles lesen oder verändern. Aktiviere diese Funktion nur für Module, denen du vertraust. proot bleibt der Standard: Wenn du diese Funktion ausschaltest oder Root-Zugriff verloren geht, werden alle Module wieder mit proot ausgeführt.',
+      scope: 'Nur die Modulprozesse wechseln. Deine Shell und dein Terminal, Installationen und Updates, Deployments, Netzwerkwerkzeuge, heruntergeladene Container-Images sowie Module, die System-V-IPC benötigen, bleiben bei proot. Beim Ein- oder Ausschalten werden die Module einmal neu gestartet.',
+      stActive: 'Wird verwendet', stIdle: 'Noch nicht verwendet',
+      running: 'Läuft in chroot', none: 'Noch kein Modul läuft in chroot.',
+      fellBack: 'Auf proot zurückgefallen', retry: 'chroot erneut versuchen', retried: 'chroot wird erneut versucht',
+      reasons: {setup_failed: 'chroot konnte nicht eingerichtet werden (siehe Modul-Log)', workdir: 'Der Arbeitsordner fehlt im Alpine-System', exited: 'Der Prozess wurde sofort wieder beendet (Status {exit})'},
+      probeFail: 'Die chroot-Prüfung ist fehlgeschlagen: {step}. Module bleiben bei proot.',
+      steps: {tools: 'unshare, chroot oder mount fehlt auf diesem Handy', rootfs: 'Das Alpine-System fehlt oder ist unvollständig', private: 'Mounts konnten nicht privat gehalten werden', bind: 'Bind-Mounts sind nicht erlaubt', chroot: 'chroot funktioniert hier nicht', links: 'Dateien, die proot als Hardlinks angelegt hat, lassen sich nicht auflösen'},
+      noAlpine: 'Installiere zuerst ein Modul: chroot verwendet dessen Alpine-System.',
+      linksOk: 'Dateien, die proot als Hardlinks angelegt hat, lassen sich innerhalb von chroot auflösen.',
+      owner: 'Dateien, die chroot-Module erstellen, gehören Root. Wenn du diese Funktion ausschaltest, werden sie wieder an Homedroid übergeben, damit proot sie erneut verwenden kann.',
     },
   },
   body(f, c) {
