@@ -333,14 +333,16 @@ Designs. Eine untätige Übersicht kann zu einer gedimmten, wandernden Uhr werde
 mit PIN oder Biometrie.
 
 **Sprachen.** Die Handy-App startet auf Englisch. Übersicht, Einstellungen, gemeinsame Oberfläche und App-Sperre gibt es auch auf
-Brasilianisch-Portugiesisch, Deutsch, Arabisch, Traditionellem Chinesisch (Taiwan), Spanisch und Russisch.
-Arabisch nutzt ein Rechts-nach-links-Layout. Deutsch ist nicht als eigene Auswahl vorhanden; stelle die Sprache auf **System** und das Handy auf Deutsch, damit Android die deutschen Ressourcen verwendet. Wähle **Einstellungen → Sprache**, um die Sprache zu wechseln oder
-dem Handy zu folgen. Englisch ist der Quellkatalog und der Fallback. Direct Share, die Modulsuche, ausgewählte Moduldialoge, die Seiten
-Battery guard und IR blaster, die Diagnose-Karte in den Einstellungen und die Einstellung „Keep logs in memory only“ folgen der Browsersprache in Englisch, Brasilianisch-Portugiesisch, Arabisch und Russisch. Das meiste
-vom Dashboard, die App-Bibliothek, Widget-Inhalte und die In-App-Hilfe bleiben auf Englisch. Die Website hat
-englische, brasilianisch-portugiesische und russische Routen; die [README auf Traditionellem Chinesisch](README.zh-TW.md) beschreibt
-die ausgelieferte Übersetzung der Handy-App und ihre aktuellen Grenzen.
-Startseite, FAQ und Community-Galerie der Website gibt es über die Sprachauswahl auf Englisch und
+Deutsch, Brasilianisch-Portugiesisch, Arabisch, Traditionellem Chinesisch (Taiwan), Spanisch und Russisch.
+Arabisch nutzt ein Rechts-nach-links-Layout. Deutsch kann unter **Einstellungen → Sprache** direkt ausgewählt werden;
+alternativ folgt **System** der Sprache des Handys. Englisch ist der Quellkatalog und der Fallback.
+Die Hauptoberfläche des Web-Dashboards und mehrere Funktionsbereiche folgen der Browsersprache in Englisch, Deutsch,
+Brasilianisch-Portugiesisch, Arabisch und Russisch. Die Fortschrittsanzeige unterstützt zusätzlich Spanisch und
+Traditionelles Chinesisch (Taiwan). Die eigenständige Direct-Share-Seite unterstützt Englisch, Brasilianisch-Portugiesisch,
+Arabisch und Russisch. Große Teile des Dashboards, die App-Bibliothek, Widget-Inhalte und die In-App-Hilfe bleiben auf Englisch.
+Die Website hat englische, brasilianisch-portugiesische und russische Routen; die
+[README auf Traditionellem Chinesisch](README.zh-TW.md) beschreibt die ausgelieferte Übersetzung der Handy-App und ihre
+aktuellen Grenzen. Startseite, FAQ und Community-Galerie der Website gibt es über die Sprachauswahl auf Englisch,
 Brasilianisch-Portugiesisch und Russisch.
 Abdeckung und Übersetzungsregeln stehen in [docs/i18n.md](docs/i18n.md).
 
