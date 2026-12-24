@@ -1,6 +1,6 @@
 # MacroPads und Desktop-Webcam
 
-**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/desktop/)
+**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/guides/desktop/)
 
 MacroPads macht dein Handy zu einem Deck aus eigenen Tasten für deine Computer. Öffne
 **Werkzeuge → MacroPads** in Homedroid. Das Deck füllt den Bildschirm, funktioniert im Hoch- oder
