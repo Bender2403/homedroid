@@ -15,7 +15,7 @@
 
 **[English](README.md) | [Deutsch](README.de.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[Website](https://homedroid.seltiv.com/) · [Videoanleitungen](https://homedroid.seltiv.com/de/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop-Begleiter](#homedroid-desktop) · [Feedback senden](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
+**[Website](https://homedroid.seltiv.com/) · [Videoanleitungen](https://homedroid.seltiv.com/guides/) · [Download 1.3.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.3.0) · [Desktop-Begleiter](#homedroid-desktop) · [Feedback senden](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
 Das Handy in deiner Schublade hat immer noch eine CPU, eine Kamera, WLAN und Speicher. Es kann mehr,
 als nur gerade so eine Akkuladung zu halten. **Homedroid verwandelt ein altes Android-Handy in einen selbst gehosteten Home-Server**:
@@ -199,7 +199,7 @@ ssh -p 8022 <phone-ip> torrent 'magnet:?…' # Download nach Media/Downloads
 ssh -p 8022 <phone-ip> torrent list        # Fortschritt
 ```
 
-Wie du Linux-Tools jenseits der eingebauten Module ausführst, steht in der [Alpine-Paketanleitung](https://homedroid.seltiv.com/de/guides/alpine-packages/).
+Wie du Linux-Tools jenseits der eingebauten Module ausführst, steht in der [Alpine-Paketanleitung](https://homedroid.seltiv.com/guides/alpine-packages/).
 
 Schlägt eine Modulinstallation fehl, nachdem Alpine entpackt wurde, öffne ein neues Terminal oder eine neue SSH-Sitzung und
 führe `PROOT_VERBOSE=2 alpine` aus, um zu sehen, wo PRoot beim Start der Alpine-Shell scheitert.
@@ -411,7 +411,7 @@ Größen, und ein separates Uhr-Widget öffnet den Dock-Modus.
 **Speicher-Kacheln.** Füge in den Dock-Einstellungen beliebig viele Speicher-Kacheln hinzu. Jede zeigt den freien Platz eines erkannten Laufwerks
 (interner Speicher, SD-Karte, USB-Laufwerk oder ein per Root eingehängter Datenträger) oder eines Ordners, dessen Pfad du eintippst. Sie zählen zum
 selben Kachellimit wie die anderen Kacheln.
-[Dock-Modus und Akkupflege](https://homedroid.seltiv.com/de/dock/).
+[Dock-Modus und Akkupflege](https://homedroid.seltiv.com/dock/).
 
 ## MacroPads: eigene Tasten für deinen Computer
 
@@ -929,7 +929,7 @@ oben beschriebene optionale stille Update deklariert und bewirkt nichts, solange
 
 Ein Handy eignet sich für Dateien, Medien und kleine Dienste. Ein Raspberry Pi passt besser für
 GPIO, USB-Funkmodule und ein uneingeschränktes Linux-System.
-[Altes Handy oder Raspberry Pi](https://homedroid.seltiv.com/de/compare/).
+[Altes Handy oder Raspberry Pi](https://homedroid.seltiv.com/compare/).
 
 ### Dashboard-HTTPS
 
