@@ -76,7 +76,7 @@ jobs:
 
 Sende das Archiv mit einer Längenangabe (`--data-binary @file`); Chunked-Uploads werden nicht akzeptiert. Ein
 Archiv mit einem einzigen obersten Ordner (wie `repo-main/` bei GitHub) wird von innen heraus entpackt.
-Es werden nur Dateien und Ordner entpackt: Links werden übersprungen, und Pfade, die das Projekt verlassen, lassen den
+Es werden nur Dateien und Ordner entpackt: Symbolische Links werden übersprungen, und Pfade, die das Projekt verlassen, lassen den
 Upload fehlschlagen. Ausführbar-Bits bleiben in tar-Dateien erhalten, in zip-Dateien nicht.
 
 ## GitLab CI und CircleCI
