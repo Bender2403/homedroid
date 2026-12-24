@@ -83,6 +83,7 @@ class LocaleCoreTest {
         assertTrue(LocaleCore.supported("en-GB"))
         assertTrue(LocaleCore.supported("de"))
         assertTrue(LocaleCore.supported("de-DE"))
+        assertTrue(LocaleCore.supported("de-AT"))
         assertTrue(LocaleCore.supported("pt"))
         assertTrue(LocaleCore.supported("pt-BR"))
         assertTrue(LocaleCore.supported("ar"))
@@ -101,6 +102,7 @@ class LocaleCoreTest {
         val pinned = LocaleCore.locale(LocaleCore.tag(LocaleCore.ARABIC))!!
         assertEquals("http://192.168.1.5:8800/mcp", String.format(pinned, "http://%1\$s:%2\$d/mcp", "192.168.1.5", 8800))
         assertNull(LocaleCore.followed(Locale.ENGLISH))
+        assertNull(LocaleCore.followed(Locale.GERMAN))
         assertNull(LocaleCore.followed(Locale.forLanguageTag("pt-BR")))
         assertEquals("zh-TW", LocaleCore.followed(Locale.forLanguageTag("zh-Hant-HK")))
         assertEquals("zh-TW", LocaleCore.followed(Locale.forLanguageTag("zh-TW")))
