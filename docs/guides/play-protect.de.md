@@ -27,7 +27,7 @@ WLAN-Geräte in der Nähe, Speicher, Akkuoptimierung, Vollbild-Intent) zeigt Hom
 Erklärung mit **Weiter** und **Nicht jetzt**. Der Text steht in den `disclosure_*`-Strings in allen sechs
 Katalogen, und die Logik, die die Erklärung auswählt, steckt in `DisclosureCore.kt`. Das Selbst-Update startet
 im Web-Dashboard, das selbst keinen Handybildschirm anzeigen kann. Solange Android
-„Unbekannte Apps installieren“ für Homedroid nicht erlaubt hat, zeigt Einstellungen, Updates im Dashboard dieselbe Art
+„Unbekannte Apps installieren“ für Homedroid nicht erlaubt hat, zeigt der Bereich **Einstellungen → Updates** im Dashboard dieselbe Art
 Erklärung (sie wird nur für Homedroids eigene Updates genutzt, gegen `SHA256SUMS` geprüft, mit demselben
 Schlüssel signiert; nichts anderes wird installiert) mit einer Schaltfläche **Auf dem Handy anzeigen**. Sie bittet das Handy, die
 `INSTALL_UPDATES`-Erklärung anzuzeigen und danach Androids Einstellung zu öffnen. Die Prüfung läuft lokal (`canRequestPackageInstalls()`),
