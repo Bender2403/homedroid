@@ -87,7 +87,7 @@ Proxy per SSH oder ADB weiter, damit der Datenverkehr dein LAN nie unauthentifiz
    *(Gib `--disable-redirects` an, weil Android ohne Root Port 80 nicht binden kann. Homedroids
    verwaltetes `Caddyfile` schaltet `auto_https` aus, also nutze diesen temporären CLI-Listener, statt
    `~/../etc/Caddyfile` zu bearbeiten.)*
-2. Tunnele von deinem Computer aus Port `8443` per SSH (oder `adb forward tcp:8443 tcp:8443`):
+2. Richte von deinem Computer aus einen SSH-Tunnel für Port `8443` ein (oder nutze `adb forward tcp:8443 tcp:8443`):
 
    ```sh
    ssh -L 8443:127.0.0.1:8443 -p 8022 <phone-ip>
