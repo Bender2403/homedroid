@@ -182,13 +182,13 @@ Entpacke sie und starte `homedroid-desktop` (unter Windows `homedroid-desktop.ex
 ## Erste Schritte
 
 1. Installiere die APK und öffne Homedroid.
-2. Tippe auf **Start server**. Kopiere die Dashboard-Adresse, z. B. `http://192.168.1.20:8800`.
-   Unter **Dashboard login** siehst du das Passwort.
+2. Tippe auf **Server starten**. Kopiere die Dashboard-Adresse, z. B. `http://192.168.1.20:8800`.
+   Unter **Dashboard-Login** siehst du das Passwort.
 3. Lass es im Hintergrund laufen: **Einstellungen → Akkueinstellungen → erlauben**. Füge Homedroid auf Samsung-Geräten zu
    *Nie schlafende Apps* hinzu. Folge der App-Anleitung zum Prozesslimit ab Android 12.
-4. Öffne diese Adresse in einem Browser im selben vertrauenswürdigen Netzwerk oder tippe am Handy auf **Open control panel**.
+4. Öffne diese Adresse in einem Browser im selben vertrauenswürdigen Netzwerk oder tippe am Handy auf **Dashboard öffnen**.
    Installiere die gewünschten Module.
-5. Für SSH füge deinen öffentlichen Schlüssel (`~/.ssh/id_ed25519.pub`) unter **Einstellungen → SSH public keys** hinzu.
+5. Für SSH füge deinen öffentlichen Schlüssel (`~/.ssh/id_ed25519.pub`) unter **Einstellungen → Öffentliche SSH-Schlüssel** hinzu.
 6. Halte das Handy belüftet. Nutze ein Ladelimit des Herstellers, falls vorhanden. Lass keinen
    beschädigten oder aufgeblähten Akku in Betrieb.
 
@@ -260,7 +260,7 @@ startet fehlgeschlagene mit Backoff neu und führt Logs. Start beim Booten ist o
 
 **Logs und Speicherverschleiß.** Dienst- und Installations-Logs werden in Stapeln nach `files/logs/` geschrieben
 (alle paar Sekunden und wenn ein Dienst stoppt), nicht Zeile für Zeile. Um den Flash-Speicher des Handys weiter zu
-schonen, aktiviere **Einstellungen → Keep logs in memory only** am Handy oder im Web-Dashboard. Dann
+schonen, aktiviere am Handy **Einstellungen → Logs nur im Arbeitsspeicher halten**. Im Web-Dashboard heißt die entsprechende Einstellung **Keep logs in memory only**. Dann
 bleiben Dienst- und Installationsausgaben, das Caddy-Zugriffslog, der SSH-Sitzungsverlauf, der Shell-Befehlsverlauf
 und das MCP-Audit-Log im Arbeitsspeicher: Die Log-Ansichten und der Diagnosebericht funktionieren weiter für den aktuellen Lauf,
 aber alles geht verloren, wenn Server oder App neu starten, das Anfrage-Log des Dashboards zeigt nichts an und neue SSH-Sitzungen oder Shell-Befehle werden nicht aufgelistet. Die Änderung der Einstellung startet
@@ -334,7 +334,7 @@ mit PIN oder Biometrie.
 
 **Sprachen.** Die Handy-App startet auf Englisch. Übersicht, Einstellungen, gemeinsame Oberfläche und App-Sperre gibt es auch auf
 Brasilianisch-Portugiesisch, Deutsch, Arabisch, Traditionellem Chinesisch (Taiwan), Spanisch und Russisch.
-Arabisch nutzt ein Rechts-nach-links-Layout. Wähle **Einstellungen → Sprache**, um die Sprache zu wechseln oder
+Arabisch nutzt ein Rechts-nach-links-Layout. Deutsch ist nicht als eigene Auswahl vorhanden; stelle die Sprache auf **System** und das Handy auf Deutsch, damit Android die deutschen Ressourcen verwendet. Wähle **Einstellungen → Sprache**, um die Sprache zu wechseln oder
 dem Handy zu folgen. Englisch ist der Quellkatalog und der Fallback. Direct Share, die Modulsuche, ausgewählte Moduldialoge, die Seiten
 Battery guard und IR blaster, die Diagnose-Karte in den Einstellungen und die Einstellung „Keep logs in memory only“ folgen der Browsersprache in Englisch, Brasilianisch-Portugiesisch, Arabisch und Russisch. Das meiste
 vom Dashboard, die App-Bibliothek, Widget-Inhalte und die In-App-Hilfe bleiben auf Englisch. Die Website hat
