@@ -1,6 +1,6 @@
 # KI-Assistenten verbinden (MCP)
 
-**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/mcp/)
+**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/guides/mcp/)
 
 Homedroid hat einen eingebauten [Model Context Protocol](https://modelcontextprotocol.io)-Server, sodass
 Assistenten wie Claude, Cursor und VS Code das Handy prüfen und, wenn du es erlaubst,
