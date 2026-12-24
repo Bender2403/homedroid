@@ -1,6 +1,6 @@
 # WLAN-Repeater
 
-**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/wifi-repeater/)
+**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/guides/wifi-repeater/)
 
 Das Handy kann seine Internetverbindung über ein eigenes WLAN mit anderen Geräten teilen,
 ohne Root. Es nutzt dafür eine Wi-Fi-Direct-Gruppe und einen eingebauten Proxy, ist also kein echter Repeater und kein
