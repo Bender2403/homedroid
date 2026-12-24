@@ -1892,7 +1892,7 @@ html[data-skin^="el-capitane"] * { scrollbar-width: thin; scrollbar-color: color
 // ---- Dashboard copy --------------------------------------------------------------------
 /* One lightweight catalogue for the whole dashboard (see docs/i18n.md). English is the source and the
  * fallback: the page, and every render function, keep writing English. DASH_ROWS holds one row per
- * English phrase, [english, pt-BR, ar, ru], in the order of DASH_LOCALES. A cell is a string, or an
+ * English phrase, [english, pt-BR, ar, ru, de], in the order of DASH_LOCALES. A cell is a string, or an
  * object with plural categories ({one, few, many, other}) chosen by the first numeric argument.
  * %1, %2 ... are positional placeholders and must appear in every translation.
  * A phrase is translated where it appears: text nodes, the aria-label / title / placeholder / alt
@@ -1900,7 +1900,7 @@ html[data-skin^="el-capitane"] * { scrollbar-width: thin; scrollbar-color: color
  * with text escaped, such as `Press <b>Save</b> first.`). Translated markup keeps the original elements,
  * so listeners and links survive. Phrases without a row stay English. Pre-formatted output (logs, <pre>,
  * <code>, <textarea>) is never translated. Per-feature tables (moduleConnectionCopy ...) keep working. */
-const DASH_LOCALES = ['pt-BR', 'ar', 'ru'];
+const DASH_LOCALES = ['pt-BR', 'ar', 'ru', 'de'];
 const DASH_ROWS = [
 // ---- rows begin
 // 01-static
@@ -2990,7 +2990,7 @@ function dashLocale(language, saved) {
   language = language === undefined ? (typeof navigator !== 'undefined' ? navigator.language : '') : language;
   if (saved === undefined) { try { saved = localStorage.getItem('hd.lang'); } catch (e) { saved = null; } }
   const l = String(saved || language || '');
-  const tag = /^pt(?:-|_|$)/i.test(l) ? 'pt-BR' : /^ar(?:-|_|$)/i.test(l) ? 'ar' : /^ru(?:-|_|$)/i.test(l) ? 'ru' : /^es(?:-|_|$)/i.test(l) ? 'es'
+  const tag = /^pt(?:-|_|$)/i.test(l) ? 'pt-BR' : /^ar(?:-|_|$)/i.test(l) ? 'ar' : /^ru(?:-|_|$)/i.test(l) ? 'ru' : /^de(?:-|_|$)/i.test(l) ? 'de' : /^es(?:-|_|$)/i.test(l) ? 'es'
     : /^zh-(?:hant|tw|hk|mo)/i.test(l) ? 'zh-TW' : 'en';
   return DASH_LOCALES.includes(tag) ? tag : 'en';
 }
