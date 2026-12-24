@@ -1,6 +1,6 @@
 # Medienautomatisierung: Prowlarr, Radarr, Sonarr und Seerr
 
-**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/de/guides/media-automation/)
+**Video:** [Die Einrichtung auf der Homedroid-Webseite ansehen](https://homedroid.seltiv.com/guides/media-automation/)
 
 Homedroid betreibt bereits Jellyfin und qBittorrent. Mit den zusätzlichen Apps kümmert sich das Handy
 um deine Film- und Serienbibliothek:
