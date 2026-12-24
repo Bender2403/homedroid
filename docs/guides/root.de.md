@@ -19,8 +19,8 @@ das eigene Dashboard ändern, nie von einem anderen Handy in einem Cluster aus, 
 | Geplanter Neustart | Startet das Handy zu einer festgelegten Zeit und an bestimmten Tagen neu, erst nach einer Mindestlaufzeit (nie eine Neustartschleife). Schalte **Beim Start starten** ein, damit der Server wieder hochkommt. | Beendet den Zeitplan |
 | Module mit chroot ausführen (experimentell) | Führt Modul-Daemons in einem echten chroot statt in proot aus: schneller, aber **Module laufen dann als echter Root auf dem Handy**. Module, die System-V-IPC brauchen, Container-Image-Module, das Terminal, Installationen und Deployments bleiben bei proot. Ein Daemon, dessen chroot-Start immer wieder fehlschlägt, fällt auf proot zurück. | Module starten unter proot neu |
 
-Der Akkuwächter bekommt außerdem eine **Root**-Steuerung: Statt eine smarte Steckdose zu schalten, stoppt und setzt er
-das Laden über die Ladesteuerung des Kernels fort (Samsung `batt_slate_mode`, Qualcomm
+Der Akkuwächter bekommt außerdem eine **Root**-Steuerung: Statt eine smarte Steckdose zu schalten, unterbricht er
+den Ladevorgang über die Ladesteuerung des Kernels und setzt ihn wieder fort (Samsung `batt_slate_mode`, Qualcomm
 `input_suspend`/`charging_enabled`, MediaTek `current_cmd` und andere). Das Laden wird fortgesetzt, sobald
 der Wächter, die Root-Funktionen oder der Server normal enden, und der Wächter schreibt beim Start immer zuerst „charge“.
 Wenn Android Homedroid hart beendet, während das Laden angehalten ist (Beenden erzwingen, Absturz), und es nicht
