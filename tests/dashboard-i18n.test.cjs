@@ -77,6 +77,7 @@ test('secondary dashboard catalogues resolve German browser locales', () => {
   assert.equal(vm.runInNewContext(connection, {navigator: {language: 'de-DE'}}), 'de');
   assert.equal(vm.runInNewContext(connection, {navigator: {language: 'de_AT'}}), 'de');
   assert.equal(vm.runInNewContext(progress, {navigator: {language: 'de-DE'}}), 'de');
+  assert.match(script, /directShareLabel = .*de: 'Direktfreigabe'/);
   for (const name of ['directLinkCopy', 'jobProgressCopy', 'APP_LOGIN_COPY', 'moduleConnectionCopy', 'setupNoticeCopy', 'ALPINE_MIGRATION_COPY', 'minecraftServerCopy', 'tailscaleServeCopy', 'moduleSearchCopy', 'batteryGuardCopy', 'rootCopy', 'irCopy', 'diagnosticsCopy', 'logStorageCopy', 'viewerCopy', 'passwordToggleCopy']) {
     const start = script.indexOf('const ' + name + ' = {');
     assert.notEqual(start, -1, name + ' is missing');
