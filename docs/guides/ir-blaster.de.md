@@ -1,7 +1,7 @@
 # IR-Blaster
 
 Manche Handys (viele Xiaomi-Modelle und einige von anderen Herstellern) haben einen Infrarotsender,
-dieselbe Art, die eine TV-Fernbedienung nutzt. Das Modul IR-Blaster sendet darüber IR-Codes, sodass eine Home-Assistant-Automation
+dieselbe Art, wie sie eine TV-Fernbedienung verwendet. Das Modul IR-Blaster sendet darüber IR-Codes, sodass eine Home-Assistant-Automation
 einen Fernseher, eine Klimaanlage oder einen Ventilator ein- und ausschalten kann.
 
 Es nutzt nur Androids eigenen `ConsumerIrManager` (die normale Berechtigung `TRANSMIT_IR`). Kein Root nötig,
